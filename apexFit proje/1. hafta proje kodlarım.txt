@@ -1,0 +1,194 @@
+# 🏋️‍♂️ ApexFit Proje Gelişim ve Laboratuvar Raporları (1, 3, 4 ve 5. Haftalar)
+
+Bu dosya, **ApexFit - Kapsamlı Spor Takviyeleri ve Ekipmanları E-Ticaret Platformu** projemizin 1., 3., 4. ve 5. haftalarına ait tüm laboratuvar ve analiz raporlarını tek bir çatı altında toplamaktadır.
+
+---
+
+
+
+## 📅 1. HAFTA: PROJE GEREKSİNİMLERİ VE ÖN ANALİZ RAPORU
+
+**T.C. TOKAT GAZİOSMANPAŞA ÜNİVERSİTESİ**  
+**Bilgisayar Teknolojileri Bölümü**  
+**Mesleki Çözümleme I Dersi**  
+
+**Ders Sorumlusu:** Öğr. Gör. Muhammet Esat Özdağ  
+**Teslim Tarihi:** 22/09/2026  
+
+### 1. ÖĞRENCİ VE PROJE BİLGİLERİ
+- **Adı Soyadı:** Nureddin Berat Ateş
+- **Öğrenci No:** 254309257
+- **Proje Adı:** ApexFit - Kapsamlı Spor Takviyeleri ve Ekipmanları E-Ticaret Platformu
+
+### 2. PROJENİN AMACI VE KAPSAMI
+ApexFit, sporcuların ve sağlıklı yaşam tutkunlarının ihtiyaç duyduğu takviye gıdaları (protein tozu, kreatin, vitamin vb.) ve antrenman ekipmanlarını (dambıl, direnç bandı vb.) güvenli ve hızlı bir şekilde temin edebilecekleri kapsamlı bir e-ticaret ve B2C pazaryeri platformudur. Proje, hem bireysel müşterilerin alışveriş yapabileceği bir arayüzü hem de onaylı satıcıların kendi ürünlerini listeleyip stok takibi yapabileceği bir yönetim panelini kapsar.
+
+### 3. HAFTALIK DEĞERLENDİRME VE YAPILAN ÇALIŞMALAR
+- Projenin sektörel ihtiyaç analizi yapılarak kapsamı belirlendi.
+- "Müşteri", "Satıcı" ve "Sistem Yöneticisi (Admin)" rol ve yetkileri tanımlandı.
+- Platformda yer alacak temel nesnelerin analizi yapıldı (Kullanıcı, Kategori, Ürün, Sipariş, Sepet).
+- Web tabanlı altyapının planlanması için kullanılacak teknolojiler (C#, ASP.NET Core, MS SQL Server) belirlendi.
+
+### 4. KARŞILAŞILAN ZORLUKLAR VE ÇÖZÜM YAKLAŞIMLARI
+- **Zorluk:** E-ticaret platformu ile pazaryeri (satıcı) mantığının aynı altyapıda nasıl birleştirileceği ve rol ayrımının nasıl sağlanacağı ilk aşamada karmaşık göründü.
+- **Çözüm:** Kullanıcıların tek bir tablodan "Rol" (Müşteri/Satıcı) bazlı olarak ayrıştırılmasına ve her iki taraf için farklı yetkilendirme kurallarının tasarlanmasına karar verildi.
+
+**Öğrenci İmzası:** Nureddin Berat Ateş  
+
+---
+
+
+
+
+## 📅 3. HAFTA: ALGORİTMA VE İŞ AKIŞ TASARIMI RAPORU
+
+**T.C. TOKAT GAZİOSMANPAŞA ÜNİVERSİTESİ**  
+**Bilgisayar Teknolojileri Bölümü**  
+**Mesleki Çözümleme I Dersi**  
+
+**Ders Sorumlusu:** Öğr. Gör. Muhammet Esat Özdağ  
+**Teslim Tarihi:** 06/10/2026  
+
+### 1. ÖĞRENCİ VE PROJE BİLGİLERİ
+- **Adı Soyadı:** Nureddin Berat Ateş
+- **Öğrenci No:** 254309257
+- **Proje Adı:** ApexFit - Kapsamlı Spor Takviyeleri ve Ekipmanları E-Ticaret Platformu
+
+### 2. ALGORİTMA TASARIMI VE ÇEKİRDEK İŞ MANTIĞI
+- **Süreç 1 (Ürün Arama ve Filtreleme Algoritması):**
+  1. Kullanıcı arama yapar veya bir ürün kategorisi seçer.
+  2. Sistem veritabanını sorgular; stok durumu ve seçili filtrelere (marka, fiyat vb.) göre sonuçları listeler. Stokta olmayanlar en alta atılır.
+  
+- **Süreç 2 (Sepet ve Sipariş Yönetimi Algoritması):**
+  1. Kullanıcı ürünü sepetine ekler; sistem oturum kontrolü yapar (açık değilse girişe yönlendirir).
+  2. Ödeme onaylandığında sipariş kaydı oluşturulur ve ürün anında satıcının stoğundan düşülür.
+
+### 3. İŞ AKIŞ DİYAGRAMI (FLOWCHART)
+*(Buraya Draw.io ile hazırlanan Kullanıcı Giriş -> Arama -> Sepet -> 10dk Rezervasyon -> Ödeme ve Sipariş iş akış diyagramı görselini ekleyebilirsiniz.)*
+
+### 4. SÜRÜM KONTROL (GITHUB) GÜNCELLEMELERİ
+- **Depo (Repository) URL:** https://github.com/beratates/ApexFit-ETicaret
+- **Bu Hafta Yapılan Commit'ler:** Temel algoritma taslakları ve iş akış diyagramı (flowchart) görseli projeye dahil edildi.
+
+### 5. HAFTALIK DEĞERLENDİRME VE KARŞILAŞILAN ZORLUKLAR
+- **Karşılaşılan Zorluklar ve Çözüm Yaklaşımları:** Sepette uzun süre bekletilen ürünlerin diğer kullanıcılar tarafından alınmasını engellemek için stok çakışması problemi incelendi.
+- **Çözüm:** Ödeme adımına geçildiğinde ilgili stoğun 10 dakika boyunca işlemi yapan kişiye rezerve edilmesi mantığı (rezervasyon süresi) kurgulandı. Süre biterse veya işlem iptal edilirse stoklar otomatik olarak serbest bırakılır.
+
+**Öğrenci İmzası:** Nureddin Berat Ateş  
+
+---
+
+
+
+
+## 📅 4. HAFTA: VERİ TABANI TASARIMI VE ER DİYAGRAMLARI RAPORU
+
+**T.C. TOKAT GAZİOSMANPAŞA ÜNİVERSİTESİ**  
+**Bilgisayar Teknolojileri Bölümü**  
+**Mesleki Çözümleme I Dersi**  
+
+**Ders Sorumlusu:** Öğr. Gör. Muhammet Esat Özdağ  
+**Teslim Tarihi:** 13/10/2026  
+
+### 1. ÖĞRENCİ VE PROJE BİLGİLERİ
+- **Öğrenci Adı Soyadı:** Nureddin Berat Ateş
+- **Öğrenci Numarası:** 254309257
+- **Proje / Senaryo Adı:** ApexFit - Spor Takviyeleri ve Ekipmanları E-Ticaret Platformu
+- **GitHub Depo Linki:** https://github.com/beratates/ApexFit-ETicaret
+
+### 2. İŞ KURALLARI (BUSINESS RULES)
+- Bir müşteri birden fazla sipariş verebilir, ancak bir sipariş sadece tek bir müşteriye aittir (1:N).
+- Bir satıcı sisteme birden fazla ürün ekleyebilir, ancak bir ürün tek bir satıcı tarafından yönetilir (1:N).
+- Bir ürünün stok miktarı sıfırın altına düşemez (Check Constraint kuralı).
+
+### 3. VARLIKLAR (ENTITIES) VE NİTELİKLER (ATTRIBUTES)
+- **Kullanici:** `KullaniciID (PK)`, `Ad`, `Soyad`, `Email`, `Rol (Müşteri/Satıcı)`
+- **Kategori:** `KategoriID (PK)`, `KategoriAdi`
+- **Urun:** `UrunID (PK)`, `SaticiID (FK)`, `KategoriID (FK)`, `UrunAdi`, `Fiyat`, `StokMiktari`
+- **Siparis:** `SiparisID (PK)`, `KullaniciID (FK)`, `ToplamTutar`, `SiparisTarihi`
+- **SiparisDetay (Ara Tablo):** `SiparisDetayID (PK)`, `SiparisID (FK)`, `UrunID (FK)`, `Adet`, `SatisBirimFiyati`
+
+### 4. VARLIK-İLİŞKİ (ER) DİYAGRAMI
+*(Buraya 4. hafta hazırladığımız, içinde Kullanici, Kategori, Urun, Siparis ve SiparisDetay tablolarını barındıran sade ER diyagramı resmi eklenecektir.)*
+
+### 5. İLİŞKİLER VE KARDİNALİTE AÇIKLAMALARI
+- **Kullanıcı - Sipariş (1:N):** Müşterilerin geçmiş siparişlerini takip edebilmesi içindir.
+- **Kategori - Ürün (1:N):** Ürünleri filtrelemek ve listelemek içindir.
+- **Sipariş - Ürün (M:N):** Bir siparişte çok ürün olabilir, bir ürün çok siparişte yer alabilir. Bu karmaşayı çözmek için `SiparisDetay` ara tablosu oluşturulmuş ve iki adet 1:N ilişkiye indirgenmiştir.
+
+### 6. KARŞILAŞILAN ZORLUKLAR VE SONUÇ
+- **Zorluk:** Ürün fiyatı güncellendiğinde geçmiş siparişlerdeki fatura tutarlarının da değişmesi gibi bir e-ticaret problemiyle karşılaşılmıştır.
+- **Çözüm:** Bu durum, `SiparisDetay` ara tablosuna `SatisBirimFiyati` niteliği eklenerek çözülmüş; satış anındaki fiyat veri tabanına mühürlenerek veri tutarlılığı (3NF normalizasyonu) güvence altına alınmıştır.
+
+**Öğrenci İmzası:** Nureddin Berat Ateş  
+
+---
+
+
+
+
+## 📅 5. HAFTA: VERİ TABANI UYGULAMASI VE GELİŞTİRME RAPORU
+
+**T.C. TOKAT GAZİOSMANPAŞA ÜNİVERSİTESİ**  
+**Bilgisayar Teknolojileri Bölümü**  
+**Mesleki Çözümleme I Dersi**  
+
+**Ders Sorumlusu:** Öğr. Gör. Muhammet Esat Özdağ  
+**Teslim Tarihi:** 20/10/2026  
+
+### 1. ÖĞRENCİ VE PROJE BİLGİLERİ
+- **Öğrenci Adı Soyadı:** Nureddin Berat Ateş
+- **Öğrenci Numarası:** 254309257
+- **Proje / Senaryo Adı:** ApexFit - Kapsamlı Spor Takviyeleri ve Ekipmanları E-Ticaret Platformu
+- **GitHub Depo Linki:** https://github.com/beratates/ApexFit-ETicaret
+
+### 2. PROJENİN AMACI VE HAFTALIK HEDEFLER
+Bu haftanın temel hedefi, geçen hafta kağıt üzerinde ve taslak halinde bıraktığımız ER diyagramındaki modellerin, **MS SQL Server** ortamında fiziksel tablolara dönüşüm sürecini başlatmaktır. Projenin hiyerarşik yapısını bozmadan, sistemin en temel parçalarını veritabanında doğru veri tipleriyle ayağa kaldırmayı amaçladık.
+- Belirlenen varlıkların (`Kullanici`, `Kategori` ve `Urun`) SQL Server üzerinde tablolarının oluşturulması,
+- Tablolar arasındaki birincil (Primary Key) ve yabancı (Foreign Key) anahtar ilişkilerinin fiziksel olarak tanımlanması,
+- Sistemin işlerliğini denetlemek amacıyla test verilerinin (`INSERT`) yüklenmesi ve ilk sorgulama (`SELECT`) denemelerinin yapılması.
+
+### 3. YAPILAN ÇALIŞMALARIN DETAYLI AÇIKLAMASI (ZORUNLU ALAN)
+Bu hafta laboratuvar çalışmasında, tasarımdan uygulamaya geçiş sürecini şu somut adımlarla gerçekleştirdik:
+1. **Veritabanının Oluşturulması:** MS SQL Server Management Studio (SSMS) kullanılarak `ApexFitDB` adında boş bir fiziksel veritabanı oluşturuldu.
+2. **Çekirdek Tabloların Yazılması:** Projenin omurgasını oluşturan ilk tabloların SQL scriptleri hazırlandı ve çalıştırıldı:
+   - **Kullanici:** Kullanıcıların (müşteri ve satıcı) temel bilgilerini ve yetkilerini tutacak yapı kuruldu.
+   - **Kategori:** Spor takviyeleri ve ekipmanlarının sınıflandırılacağı tablo oluşturuldu.
+   - **Urun:** Satıcı (`SaticiID`) ve kategori (`KategoriID`) ilişkileriyle birlikte ürün listesinin tutulacağı tablo hazırlandı.
+3. **İlişkilerin ve Kısıtlamaların Tanımlanması:** Veri bütünlüğünü korumak adına, 4. hafta belirlediğimiz iş kurallarına uygun olarak Foreign Key'ler tanımlandı. Örneğin, var olmayan bir kategoriye veya satıcıya ait ürün eklenmesini engellemek için `CONSTRAINT` yapıları kuruldu. `Email` alanına, her kullanıcının tek bir e-posta ile kaydolabilmesi için `UNIQUE` kısıtı eklendi.
+4. **Veri Tiplerinin Seçimi:** Kimliklerin otomatik artması için `INT IDENTITY(1,1)`, isim ve e-posta gibi değişken uzunluklu metinler için `VARCHAR`, ürün fiyatlarında kuruş hassasiyeti için `DECIMAL(18,2)` veri tipleri tercih edildi.
+5. **İlk Verilerin Girilmesi (Populating):** Tabloların doğruluğunu denetlemek için insert işlemleriyle birkaç örnek müşteri, satıcı ve ürün verisi eklenerek denemeler yapıldı.
+
+### 4. VERİ TABANI ŞEMASI VE TABLO YAPILARI
+Bu hafta fiziksel olarak hayata geçirdiğimiz temel veri tabanı yapısı ve alanları şu şekildedir:
+- **Kullanici:** `KullaniciID (INT, PK, Identity)`, `Ad (VARCHAR(50))`, `Soyad (VARCHAR(50))`, `Email (VARCHAR(100), UNIQUE)`, `SifreHash (VARCHAR(100))`, `Rol (VARCHAR(20))`
+- **Kategori:** `KategoriID (INT, PK, Identity)`, `KategoriAdi (VARCHAR(50))`
+- **Urun:** `UrunID (INT, PK, Identity)`, `SaticiID (INT, FK - Kullanici)`, `KategoriID (INT, FK - Kategori)`, `UrunAdi (VARCHAR(100))`, `Fiyat (DECIMAL(18,2))`, `StokMiktari (INT)`
+
+
+
+### 5. ÖRNEK SQL SORGULARI / KOD PARÇACIKLARI
+
+**A. Tabloların Oluşturulması (CREATE TABLE):**
+```sql
+-- Kullanıcılar ve Satıcılar için Temel Tablo
+CREATE TABLE Kullanici (
+    KullaniciID INT IDENTITY(1,1) PRIMARY KEY,
+    Ad VARCHAR(50) NOT NULL,
+    Soyad VARCHAR(50) NOT NULL,
+    Email VARCHAR(100) NOT NULL UNIQUE,
+    SifreHash VARCHAR(100) NOT NULL,
+    Rol VARCHAR(20) NOT NULL -- 'Musteri' veya 'Satici'
+);
+
+-- Kategoriye ve Satıcıya Bağlı Ürün Tablosu
+CREATE TABLE Urun (
+    UrunID INT IDENTITY(1,1) PRIMARY KEY,
+    SaticiID INT NOT NULL,
+    KategoriID INT NOT NULL,
+    UrunAdi VARCHAR(100) NOT NULL,
+    Fiyat DECIMAL(18,2) NOT NULL,
+    StokMiktari INT NOT NULL,
+    FOREIGN KEY (SaticiID) REFERENCES Kullanici(KullaniciID),
+    FOREIGN KEY (KategoriID) REFERENCES Kategori(KategoriID)
+);
