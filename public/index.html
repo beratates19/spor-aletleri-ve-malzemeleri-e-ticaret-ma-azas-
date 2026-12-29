@@ -1,24 +1,1220 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ApexFit — Global Spor Fiyat Keşfi</title><meta name="description" content="Spor ürünlerini keşfet, ürün kimliği ve kaynaklı fiyat kayıtlarını incele."><style>
-:root{--bg:#090d0d;--panel:#151c1a;--elev:#1e2824;--line:#304039;--accent:#bafa64;--muted:#9cac9f;--white:#f3f8f1;--danger:#ffa7a1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.container{width:min(1330px,94%);margin:auto}.ribbon{font-size:12px;text-align:center;padding:9px;background:var(--accent);color:#14210b;font-weight:800;letter-spacing:.2px}.demo{font-size:11px;text-align:center;padding:8px;background:#3a2f12;color:#ffe08a;border-bottom:1px solid #6b5720;font-weight:700;letter-spacing:.2px}.header{background:#090d0df7;backdrop-filter:blur(20px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}.header-inner{display:flex;align-items:center;gap:25px;padding:18px 0}.logo{white-space:nowrap;font-size:27px;letter-spacing:-1.5px;font-weight:950}.logo b{color:var(--accent)}.search{display:flex;background:var(--elev);border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:1}.search:focus-within{border-color:var(--accent)}.search input{padding:15px 17px;min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--white)}.btn{background:var(--accent);color:#18250d;border:0;border-radius:10px;font-weight:850;padding:13px 20px}.search .btn{border-radius:0}.ghost{background:var(--panel);color:var(--white);border:1px solid var(--line);padding:12px 16px;border-radius:10px}.hero{margin-top:25px;border:1px solid #436047;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 86% 16%,#3c6b40 0,transparent 33%),linear-gradient(117deg,#163522,#0b1711 70%);padding:55px 6%;min-height:330px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:850}.hero h1{font-size:clamp(38px,5.5vw,70px);letter-spacing:-2.5px;line-height:1.03;max-width:740px;margin:17px 0}.hero h1 span{color:var(--accent)}.hero p{color:#c4d3c8;max-width:650px}.hero .btn{margin-top:15px}.statbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 36px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px}.stat strong{display:block;color:var(--accent);font-size:23px}.stat small,.muted{color:var(--muted)}.stat small{font-size:12px}.headings{margin:22px 0;display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}.headings h2{font-size:26px;margin:7px 0 3px}.headings p{color:var(--muted);font-size:13px;margin:0}.categories{display:flex;gap:9px;overflow-x:auto;margin-bottom:25px;padding:3px 0 13px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--white);padding:10px 16px;border-radius:30px;white-space:nowrap}.chip.active{background:#283e20;color:var(--accent);border-color:#617e44}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}.filters{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:20px}.filters h3{margin:0 0 20px}.fieldgroup{margin:0 0 18px}.fieldgroup label{font-size:12px;color:var(--muted);display:block;margin-bottom:7px}.field{background:#0d1411;color:var(--white);border:1px solid var(--line);padding:12px;width:100%;border-radius:9px}.prices{display:grid;grid-template-columns:1fr 1fr;gap:7px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:18px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#84b75d}.visual{height:196px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#2c4130,#111914)}.visual img{max-width:100%;width:100%;height:100%;object-fit:contain}.visual .placeholder{text-align:center;color:#d7e8d4;padding:20px}.visual .placeholder span{font-size:54px;display:block}.visual .source{position:absolute;top:12px;left:12px;font-size:10px;letter-spacing:.4px;border:1px solid #7a9d71;background:#102113e6;color:#d4f3b9;padding:6px 8px;border-radius:7px}.card-body{padding:19px;display:flex;flex-direction:column;flex:1}.brand{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:.8px}.card h3{font-size:15px;line-height:1.4;margin:9px 0 13px;min-height:42px}.meta{font-size:12px;color:var(--muted)}.price{font-size:24px;font-weight:900;margin:17px 0 2px}.price-caption{color:var(--muted);font-size:11px;margin:0 0 18px}.card .btn{width:100%;margin-top:auto}.empty{border:1px dashed var(--line);border-radius:17px;padding:38px;text-align:center;color:var(--muted)}.pager{display:flex;align-items:center;justify-content:center;gap:14px;margin:25px}.pager button:disabled{opacity:.4;cursor:not-allowed}.overlay{position:fixed;inset:0;background:#000c;z-index:30;display:grid;place-items:center;padding:15px}.hidden{display:none!important}.modal{background:#131d18;border:1px solid var(--line);border-radius:20px;width:min(900px,100%);max-height:92vh;overflow:auto;padding:24px}.modal-head{display:flex;align-items:start;justify-content:space-between;gap:15px}.modal-head h2{margin:0 0 12px}.close{width:37px;height:37px;border:1px solid var(--line);background:var(--elev);color:white;border-radius:9px;font-size:20px}.offer{display:grid;grid-template-columns:1fr auto;gap:12px;border:1px solid var(--line);background:var(--elev);padding:18px;border-radius:13px;margin:12px 0}.offer strong{font-size:17px}.offer p{margin:5px 0;color:var(--muted);font-size:12px}.offer a{display:inline-block;margin-top:7px;color:var(--accent);font-size:13px;font-weight:800}.pill{background:#263d25;color:#caffaf;padding:5px 9px;border-radius:25px;font-size:11px;font-weight:700}.warning{border:1px solid #615a38;background:#282617;color:#e7ddae;border-radius:10px;padding:12px;font-size:12px;margin:13px 0}.hist{display:flex;gap:4px;align-items:end;height:110px;border-bottom:1px solid var(--line);margin:15px 0}.bar{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-width:5px}.footer{border-top:1px solid var(--line);padding:35px 0;margin-top:55px;color:var(--muted);font-size:12px}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:750px){.header-inner{flex-wrap:wrap}.search{order:2;flex-basis:100%}.layout{grid-template-columns:1fr}.filters{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.filters h3{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:35px}.statbar{gap:7px}.stat{padding:13px}}@media(max-width:510px){.filters{grid-template-columns:1fr}.grid{gap:9px}.card-body{padding:12px}.visual{height:148px}.card h3{font-size:12px}.price{font-size:19px}.hero h1{font-size:42px}.stat strong{font-size:18px}.offer{grid-template-columns:1fr}}
-</style></head><body>
-<div class="ribbon">APEXFIT GLOBAL · SPOR ÜRÜNLERİ · FİYAT KEŞFİ</div><div class="demo">DEMO KATALOG · Fiyatlar örnektir, gerçek mağaza fiyatı değildir</div>
-<header class="header"><div class="container header-inner"><a href="/" class="logo">APEX<b>FIT.</b></a><form class="search" id="searchForm"><input id="q" placeholder="Tenis topu, çorap, krampon, basketbol topu..." autocomplete="off" aria-label="Ürün ara"><button class="btn">ARA</button></form><button class="ghost" id="clear">Filtreleri temizle</button></div></header>
-<main class="container"><section class="hero"><div class="eyebrow">YENİ NESİL SPOR ÜRÜNLERİ KEŞFİ</div><h1>DOĞRU ÜRÜN.<br><span>TEK BAKIŞTA.</span></h1><p>Yüzlerce spor ürününü keşfet; kategori, marka ve fiyat aralığıyla filtrele. Mağaza tekliflerini ve tarihli fiyat geçmişini tek ekranda incele.</p><button class="btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">ÜRÜNLERİ İNCELE →</button></section>
-<section class="statbar"><div class="stat"><strong id="total">—</strong><small>Katalogdaki eşleşen ürün</small></div><div class="stat"><strong id="categoryCount">—</strong><small>Dolu kategori</small></div><div class="stat"><strong id="storeCount">—</strong><small>Farklı mağaza</small></div></section>
-<section id="catalog"><div class="headings"><div><div class="eyebrow">ÜRÜN KATALOĞU</div><h2>Keşfet ve Karşılaştır</h2><p>Teklif bulunan ürünlerde fiyatın kaynağı ve kayıt tarihi gösterilir.</p></div></div><div class="categories" id="chips"></div><div class="layout"><aside class="filters"><h3>Akıllı Filtreler</h3><div class="fieldgroup"><label>Kategori</label><select id="category" class="field"></select></div><div class="fieldgroup"><label>Marka</label><select id="brand" class="field"></select></div><div class="fieldgroup"><label>Fiyat aralığı (₺)</label><div class="prices"><input type="number" min="0" id="min" class="field" placeholder="En az"><input type="number" min="0" id="max" class="field" placeholder="En çok"></div></div><button class="btn" id="apply" style="width:100%">FİLTRELE</button><p class="meta">Fiyatı olmayan ürünler fiyat filtresine girmez.</p></aside><div><div class="toolbar"><span class="muted" id="count">Yükleniyor...</span><span class="meta">Demo katalog · fiyatlar örnektir, canlı teklif değildir</span></div><div class="grid" id="grid"></div><div class="empty hidden" id="empty"></div><div class="pager"><button class="ghost" id="prev">← Önceki</button><span id="pageLabel"></span><button class="ghost" id="next">Sonraki →</button></div></div></div></section></main>
-<div id="overlay" class="overlay hidden"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">KAYNAKLI FİYAT KARŞILAŞTIRMA</div><h2 id="modalTitle"></h2></div><button id="close" class="close" aria-label="Kapat">×</button></div><div id="detail"></div></section></div>
-<footer class="footer"><div class="container"><strong style="color:var(--white)">APEXFIT GLOBAL</strong><p>Bu sürüm yerel bir geliştirme prototipidir. Katalogdaki ürün ve fiyatlar DEMO veridir; gerçek mağaza fiyatı veya stok garantisi değildir. Görsel yoksa yanlış fotoğraf gösterilmez. Gerçek teklifler için izinli veri bağlantısı gerekir.</p></div></footer>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ApexFit · Spor Ürünleri Keşif ve Fiyat Karşılaştırma Platformu</title>
+<meta name="description" content="Spor takviyeleri ve ekipmanlarında mağaza fiyatlarını, kargo bilgisini ve tarihli fiyat geçmişini tek ekranda karşılaştırın.">
+<style>
+:root{
+  --bg:#090b0e;
+  --bg2:#11141a;
+  --bg3:#171b23;
+  --card:#141820;
+  --line:#252b36;
+  --line2:#343d4d;
+  --txt:#eef1f6;
+  --mut:#949eae;
+  --acc:#c6f432;
+  --acc-dim:rgba(198,244,50,.14);
+  --acc2:#60c5ff;
+  --warn:#ffb547;
+  --bad:#ff6b6b;
+  --ok:#34d399;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:14.5px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1340px;margin:auto;padding:0 20px}
+
+/* Üst Demo ve Bilgilendirme Şeridi */
+.demo-strip{
+  background:linear-gradient(90deg,#1f2610,#2b2310,#16222c);
+  border-bottom:1px solid #3d4525;
+  color:#e7f3c0;
+  font-size:12.5px;
+  padding:8px 16px;
+  text-align:center;
+}
+.demo-strip b{color:var(--acc)}
+
+/* Üst Sabit Bar */
+header{
+  position:sticky;top:0;z-index:30;
+  background:rgba(9,11,14,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:14px;min-height:70px;padding:10px 0}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.8px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo-mark{
+  width:32px;height:32px;border-radius:9px;background:var(--acc);color:#090b0e;
+  display:grid;place-items:center;font-weight:950;font-size:18px;letter-spacing:0;
+}
+.logo b{color:var(--acc)}
+.search{
+  flex:1;display:flex;align-items:center;background:var(--bg2);
+  border:1px solid var(--line);border-radius:999px;padding:4px 5px 4px 16px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(198,244,50,.12)}
+.search input{flex:1;background:none;border:0;outline:0;min-width:0;padding:6px 0;font-size:14.5px}
+.btn{
+  background:var(--acc);color:#090b0e;border:0;border-radius:999px;
+  padding:9px 18px;font-weight:750;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:transform .12s,filter .15s;
+}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--bg2);color:var(--txt);border:1px solid var(--line);font-weight:600}
+.btn.ghost:hover{border-color:var(--line2);background:var(--bg3)}
+.btn.active-toggle{border-color:var(--acc);color:var(--acc);background:var(--acc-dim)}
+.btn.sm{padding:6px 12px;font-size:12.5px}
+
+/* Hero Alanı */
+.hero{
+  padding:42px 0 26px;
+  background:
+    radial-gradient(850px 340px at 12% 0%,rgba(198,244,50,.13),transparent 62%),
+    radial-gradient(720px 300px at 88% 8%,rgba(96,197,255,.10),transparent 60%);
+}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:end}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;
+  letter-spacing:1.2px;text-transform:uppercase;color:var(--acc);
+  background:var(--acc-dim);border:1px solid rgba(198,244,50,.28);
+  padding:4px 11px;border-radius:999px;margin-bottom:12px;
+}
+.hero h1{font-size:clamp(30px,4.4vw,52px);line-height:1.06;margin:0 0 12px;letter-spacing:-1.4px}
+.hero h1 span{color:var(--acc)}
+.hero p{color:var(--mut);max-width:610px;font-size:15.5px;margin:0}
+.quick-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.quick-tags span{font-size:12px;color:var(--mut)}
+.qtag{
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;
+  padding:4px 11px;font-size:12.5px;color:#cfd6e2;
+}
+.qtag:hover{border-color:var(--acc);color:var(--acc)}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat-card{
+  background:rgba(17,20,26,.85);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+}
+.stat-card b{display:block;font-size:23px;font-weight:850;color:var(--txt);letter-spacing:-.5px}
+.stat-card b.lime{color:var(--acc)}
+.stat-card small{color:var(--mut);font-size:12px}
+
+/* Kategori Çipleri */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:18px 0 8px;scrollbar-width:thin}
+.chip{
+  flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:999px;
+  padding:8px 15px;white-space:nowrap;font-weight:600;font-size:13.5px;transition:.15s;
+}
+.chip:hover{border-color:var(--line2)}
+.chip[aria-pressed=true]{background:var(--acc);color:#090b0e;border-color:var(--acc);font-weight:800}
+
+.notice{
+  border:1px solid rgba(255,181,71,.32);background:rgba(255,181,71,.07);
+  color:#ffe0ad;border-radius:12px;padding:11px 15px;font-size:13px;margin:12px 0 18px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.mode-pill{
+  font-size:11.5px;padding:3px 10px;border-radius:999px;font-weight:700;
+  background:rgba(96,197,255,.14);color:var(--acc2);border:1px solid rgba(96,197,255,.3);
+}
+
+/* Ana Yerleşim */
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px;padding:4px 0 70px}
+aside{
+  position:sticky;top:86px;align-self:start;background:var(--bg2);
+  border:1px solid var(--line);border-radius:var(--r);padding:18px;
+}
+aside h4{margin:16px 0 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:var(--mut)}
+aside h4:first-child{margin-top:0}
+aside select,aside input[type=number]{
+  width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;
+}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0;cursor:pointer;color:#cbd2df;font-size:13.5px}
+.chk small{margin-left:auto;color:var(--mut);font-size:11.5px}
+#subs{max-height:245px;overflow-y:auto;padding-right:4px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.top h2{margin:0;font-size:21px}
+.top select{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+
+/* Ürün Kartları */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s;
+  cursor:pointer;position:relative;
+}
+.card:hover{transform:translateY(-3px);border-color:#3e485c;box-shadow:0 14px 32px rgba(0,0,0,.45)}
+.art{
+  aspect-ratio:4/3;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#1b212c,#0f1319);
+  display:grid;place-items:center;
+}
+.art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.card:hover .art img{transform:scale(1.04)}
+.svg-fallback{width:100%;height:100%;display:grid;place-items:center;padding:18px;text-align:center}
+.svg-fallback svg{width:92px;height:92px}
+.card-actions{
+  position:absolute;top:9px;right:9px;display:flex;flex-direction:column;gap:6px;z-index:2;
+}
+.icon-btn{
+  background:rgba(9,11,14,.74);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);
+  border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:15px;
+}
+.icon-btn:hover{border-color:var(--acc)}
+.icon-btn.on{background:var(--acc);color:#090b0e;border-color:var(--acc);font-weight:800}
+.src-tag{
+  position:absolute;top:9px;left:9px;z-index:2;font-size:10.5px;font-weight:800;
+  padding:3px 8px;border-radius:7px;letter-spacing:.3px;backdrop-filter:blur(6px);
+}
+.src-demo{background:rgba(14,19,26,.82);color:#9ddbff;border:1px solid rgba(96,197,255,.35)}
+.src-real{background:rgba(18,38,16,.88);color:var(--acc);border:1px solid rgba(198,244,50,.45)}
+.drop-tag{
+  position:absolute;bottom:9px;left:9px;z-index:2;font-size:11px;font-weight:800;
+  padding:3px 8px;border-radius:7px;background:rgba(16,185,129,.92);color:#041f16;
+}
+
+.cb{padding:14px 15px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+.meta{font-size:11.5px;color:var(--acc);font-weight:750;text-transform:uppercase;letter-spacing:.5px}
+.sub-meta{font-size:12px;color:var(--mut)}
+.card h3{margin:2px 0;font-size:15px;line-height:1.34;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price-row{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:end;gap:8px}
+.price{font-size:21px;font-weight:850;letter-spacing:-.4px}
+.price small{display:block;font-size:11.5px;font-weight:500;color:var(--mut)}
+.store-pill{
+  font-size:11.5px;color:#cfd6e2;background:var(--bg3);border:1px solid var(--line);
+  padding:4px 9px;border-radius:999px;white-space:nowrap;
+}
+
+.badge{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;font-weight:700}
+.b-ok{background:rgba(198,244,50,.15);color:var(--acc)}
+.b-demo{background:rgba(96,197,255,.14);color:var(--acc2)}
+.b-no{background:#23272e;color:var(--mut)}
+
+.pager{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:28px;flex-wrap:wrap}
+.empty{grid-column:1/-1;text-align:center;padding:52px 20px;color:var(--mut);background:var(--bg2);border:1px dashed var(--line2);border-radius:var(--r)}
+
+/* Ürün Detay Sayfası */
+#page{display:none;padding:26px 0 80px}
+body.detail #page{display:block}
+body.detail #home{display:none}
+.crumb{color:var(--mut);font-size:13px;margin-bottom:18px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.crumb a{cursor:pointer;color:var(--acc);font-weight:600}
+.pd{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:start}
+.pd-media{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pd-media .art{aspect-ratio:4/3}
+.img-caption{padding:10px 14px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);background:var(--bg3)}
+.pd h1{margin:6px 0 10px;font-size:clamp(23px,3vw,32px);line-height:1.18}
+.summary-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;
+}
+.sum-box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.sum-box small{display:block;color:var(--mut);font-size:11.5px}
+.sum-box b{font-size:18px;color:var(--txt)}
+.sum-box b.lime{color:var(--acc)}
+.specs{
+  display:grid;grid-template-columns:130px 1fr;gap:7px 14px;font-size:13.5px;
+  margin:14px 0;padding:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--mut);
+}
+.specs b{color:var(--txt);font-weight:600}
+
+.offer{
+  display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:9px 0;
+}
+.offer.best{border-color:var(--acc);background:linear-gradient(90deg,rgba(198,244,50,.06),var(--card) 45%)}
+.offer small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.offer .p{font-size:20px;font-weight:850;text-align:right}
+.offer .ship{display:block;font-size:11.5px;font-weight:500;color:var(--mut)}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:18px}
+canvas{width:100%;height:215px;display:block}
+.delta-down{color:var(--acc)}
+.delta-up{color:var(--bad)}
+
+/* Yan Yana Karşılaştırma Çekmecesi */
+.cmp-bar{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:35;
+  background:#151a22;border:1px solid var(--acc);border-radius:999px;
+  padding:8px 14px 8px 18px;display:none;align-items:center;gap:12px;
+  box-shadow:0 16px 40px rgba(0,0,0,.65);
+}
+.cmp-bar.show{display:flex}
+.cmp-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+.cmp-table th,.cmp-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.cmp-table th{background:var(--bg3);color:var(--mut);width:140px}
+
+/* Diyaloglar */
+dialog{
+  background:var(--bg2);color:var(--txt);border:1px solid var(--line2);
+  border-radius:var(--r);max-width:820px;width:calc(100% - 28px);padding:24px;
+}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12px}
+#log{font-size:13px;max-height:200px;overflow:auto;margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:28px 0;background:var(--bg2)}
+
+@media(max-width:960px){
+  .hero-grid,.layout,.pd{grid-template-columns:1fr}
+  aside{position:static}
+}
+@media(max-width:600px){
+  .bar{flex-wrap:wrap}
+  .search{order:3;flex-basis:100%}
+  .summary-strip{grid-template-columns:1fr}
+  .offer{grid-template-columns:1fr auto}
+  .offer .btn{grid-column:1/-1;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-strip">
+  <b>APEXFIT GELİŞTİRME & DEMO SÜRÜMÜ:</b> Katalogda <b>5 kaynak sayfası kaydı</b> ve <b>7.000 etiketli DEMO spor ürünü</b> yer alır. Fiyatlar, tarihçeler ve açık lisanslı görseller gösterim amaçlıdır; canlı mağaza fiyatı veya stok garantisi değildir.
+</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#" onclick="goHome();return false">
+      <span class="logo-mark">A</span>Apex<b>Fit</b>
+    </a>
+    <form class="search" id="sf">
+      <input id="q" type="search" placeholder="7.005 spor ürününde isim, marka veya model kodu ara… (ör. Whey, Pegasus 41, JS0349, Kreatin)" autocomplete="off">
+      <button class="btn" type="submit">Ara</button>
+    </form>
+    <button class="btn ghost" id="cmpTopBtn" type="button" title="Seçili ürünleri yan yana karşılaştır">⚖ Karşılaştır (<span id="cmpN">0</span>)</button>
+    <button class="btn ghost" id="favBtn" type="button">♥ Favoriler (<span id="favN">0</span>)</button>
+    <button class="btn ghost" id="impBtn" type="button">⇪ CSV İçe Aktar</button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">● SPOR TAKVİYELERİ VE EKİPMANLARI KEŞİF PLATFORMU</div>
+        <h1>Doğru spor ürününü bul.<br><span>Mağaza fiyatlarını karşılaştır.</span></h1>
+        <p>Supplementten krampona, koşu ayakkabısından kamp ekipmanına kadar binlerce modeli filtrele; mağaza tekliflerini, kargo durumunu ve 5 dönemlik tarihli fiyat değişim grafiğini tek ekranda incele.</p>
+        <div class="quick-tags">
+          <span>Hızlı ara:</span>
+          <button class="qtag" type="button" data-q="Whey Protein">Whey Protein</button>
+          <button class="qtag" type="button" data-q="Kreatin">Kreatin</button>
+          <button class="qtag" type="button" data-q="Pegasus 41">Pegasus 41</button>
+          <button class="qtag" type="button" data-q="Predator">Predator Krampon</button>
+          <button class="qtag" type="button" data-q="Tenis Raketi">Tenis Raketi</button>
+          <button class="qtag" type="button" data-q="Dambıl">Dambıl Seti</button>
+          <button class="qtag" type="button" data-q="JS0349">Model: JS0349</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><b class="lime" id="sP">0</b><small>Katalogdaki spor ürünü</small></div>
+        <div class="stat-card"><b id="sO">0</b><small>Mağaza fiyat teklifi</small></div>
+        <div class="stat-card"><b id="sB">0</b><small>Spor markası · <span id="sC">0</span> kategori</small></div>
+        <div class="stat-card"><b id="sH">0</b><small>Tarihli fiyat geçmişi gözlemi</small></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="notice">
+      <span><b>Veri Şeffaflığı Notu:</b> Ürün kartlarında <b>DEMO</b> veya <b>Kaynak Kaydı</b> etiketi açıkça belirtilir. Gerçek mağaza verilerinizi sağ üstteki <b>“CSV İçe Aktar”</b> ile tarihli olarak ekleyebilirsiniz.</span>
+      <span class="mode-pill" id="modeBadge">Çift Tık Çevrimdışı Hızlı Mod</span>
+    </div>
+
+    <div class="layout">
+      <aside>
+        <h4>Alt Kategori</h4>
+        <div id="subs"></div>
+
+        <h4>Marka</h4>
+        <select id="brand"><option value="">Tüm markalar</option></select>
+
+        <h4>Fiyat Aralığı (₺)</h4>
+        <div class="row2">
+          <input type="number" id="min" min="0" placeholder="En az">
+          <input type="number" id="max" min="0" placeholder="En çok">
+        </div>
+
+        <h4>Özel Filtreler</h4>
+        <label class="chk"><input type="checkbox" id="onlyDrop"> Fiyatı düşen ürünler</label>
+        <label class="chk"><input type="checkbox" id="onlyFreeShip"> Ücretsiz kargo seçeneği olan</label>
+        <label class="chk"><input type="checkbox" id="onlyReal"> Sadece doğrulanmış kaynak (5+)</label>
+
+        <button class="btn ghost" style="width:100%;justify-content:center;margin-top:14px" id="reset" type="button">Filtreleri Temizle</button>
+      </aside>
+
+      <section>
+        <div class="top">
+          <h2 id="title">Tüm Ürünler <span id="cnt" style="color:var(--mut);font-weight:500;font-size:15px"></span></h2>
+          <select id="sort" aria-label="Sıralama">
+            <option value="feat">Öne çıkanlar (Mağaza sayısı)</option>
+            <option value="low">En düşük fiyat</option>
+            <option value="high">En yüksek fiyat</option>
+            <option value="drop">Fiyatı en çok düşenler</option>
+            <option value="az">Ürün adı (A–Z)</option>
+          </select>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="pager" id="pager"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<main id="page"><div class="wrap" id="pageIn"></div></main>
+
+<!-- Yüzen Karşılaştırma Çubuğu -->
+<div class="cmp-bar" id="cmpBar">
+  <span><b id="cmpBarCount">0</b> ürün karşılaştırma listesinde</span>
+  <button class="btn sm" id="openCmpBtn" type="button">Yan Yana İncele</button>
+  <button class="btn ghost sm" id="clearCmpBtn" type="button">Temizle</button>
+</div>
+
+<!-- Yan Yana Karşılaştırma Diyaloğu -->
+<dialog id="cmpDlg">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <h2 style="margin:0">⚖ Yan Yana Ürün ve Fiyat Karşılaştırma</h2>
+    <button class="btn ghost sm" onclick="cmpDlg.close()" type="button">Kapat ✕</button>
+  </div>
+  <div id="cmpBody" style="overflow-x:auto"></div>
+</dialog>
+
+<!-- CSV İçe / Dışa Aktarma Diyaloğu -->
+<dialog id="imp">
+  <h2 style="margin-top:0">⇪ Fiyat ve Ürün İçe Aktarma (CSV)</h2>
+  <p style="color:var(--mut);font-size:13.5px">İzinli mağaza fiyat kayıtlarınızı veya yeni ürünlerinizi CSV dosyasıyla yükleyebilirsiniz. Aynı ürün + mağaza için farklı tarihli satırlar otomatik olarak fiyat geçmişi grafiğine eklenir ve tarayıcı hafızasında saklanır.</p>
+  <pre>id,magaza,fiyat,kargo,tarih,url,stok,kaynak,marka,urun,kategori,altkategori,ozellik,gorsel
+adidas-JS0349,Adidas Türkiye,2299,0,2026-12-15,https://www.adidas.com.tr/...,var,dogrulandi,,,,,,</pre>
+  <input type="file" id="file" accept=".csv,text/csv">
+  <div id="log"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap">
+    <button class="btn ghost sm" id="tpl" type="button">Örnek CSV Şablonu İndir</button>
+    <button class="btn ghost sm" id="exp" type="button">Eklenen Kayıtları Dışa Aktar</button>
+    <button class="btn ghost sm" id="wipe" style="color:var(--bad)" type="button">İçe Aktarılanları Sıfırla</button>
+    <button class="btn sm" onclick="imp.close()" type="button">Kapat</button>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <strong style="color:var(--txt)">ApexFit · Kapsamlı Spor Takviyeleri ve Ekipmanları Keşif Platformu</strong>
+    <p style="margin:6px 0 0">Mesleki Çözümleme dersi geliştirme prototipidir. Sitede doğrudan ürün satışı veya sepet/ödeme yapılmaz; kullanıcı ilgili mağaza sayfasına yönlendirilir. DEMO etiketli fiyatlar ve açık lisanslı kategori fotoğrafları temsilîdir; canlı fiyat garantisi taşımaz.</p>
+  </div>
+</footer>
+
+<script src="katalog_veri.js"></script>
 <script>
-'use strict';
-const $=id=>document.getElementById(id);let page=1,activeCategory='',knownCategories=[],knownBrands=[];
-const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=x=>x===null||x===undefined?'Teklif bekleniyor':new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(x);
-const safeUrl=u=>{try{const x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:''}catch{return ''}};
-const symbols={'Futbol':'⚽','Tenis':'🎾','Basketbol':'🏀','Spor Giyim':'👕','Fitness':'🏋️','Bisiklet':'🚲','MMA':'🥊','Takviye':'🥤','Koşu':'🏃','Yüzme':'🏊','Outdoor':'🥾','Aksesuar':'⌚','Kamp':'🏕️'};
-async function api(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Sunucu yanıt vermedi');return r.json()}
-function options(arr,empty){return `<option value="">${empty}</option>`+arr.map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(v)}</option>`).join('')}
-async function load(){const params=new URLSearchParams({q:$('q').value.trim(),category:activeCategory,brand:$('brand').value,min:$('min').value,max:$('max').value,page:String(page)});$('count').textContent='Ürünler yükleniyor...';try{const d=await api('/api/search?'+params);knownCategories=d.categories;knownBrands=d.brands;$('category').innerHTML=options(knownCategories,'Tüm kategoriler');$('category').value=activeCategory;const oldBrand=$('brand').value;$('brand').innerHTML=options(knownBrands,'Tüm markalar');$('brand').value=oldBrand;$('chips').innerHTML=`<button class="chip ${!activeCategory?'active':''}" data-cat="">Tümü</button>`+knownCategories.map(c=>`<button class="chip ${activeCategory===c?'active':''}" data-cat="${escapeHTML(c)}">${symbols[c]||'●'} ${escapeHTML(c)}</button>`).join('');$('total').textContent=d.total;$('categoryCount').textContent=knownCategories.length;$('storeCount').textContent=d.store_count;$('count').textContent=d.total+' ürün kaydı';$('grid').innerHTML=d.items.map(p=>{const src=safeUrl(p.image_url),icon=symbols[p.category]||'📦';return `<article class="card"><div class="visual">${src?`<img src="${escapeHTML(src)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="placeholder" hidden><span>${icon}</span>Görsel sağlanmadı</div>`:`<div class="placeholder"><span>${icon}</span>Ürüne özel fotoğraf bekleniyor</div>`}<span class="source">${p.source==='demo_catalog'?'DEMO ÜRÜN':'KAYNAKLI'}</span></div><div class="card-body"><div class="brand">${escapeHTML(p.brand)}</div><h3>${escapeHTML(p.name)}</h3><div class="meta">${escapeHTML(p.category)} • ${escapeHTML(p.model||'—')}</div><div class="price">${money(p.best_price)}</div><p class="price-caption">${p.offer_count?p.offer_count+' mağaza · '+(p.source==='demo_catalog'?'demo fiyat':'kaynak kayıt'):'Fiyat bilgisi eklenmedi'}</p><button class="btn" data-id="${escapeHTML(p.id)}">FİYATLARI İNCELE →</button></div></article>`}).join('');$('empty').classList.toggle('hidden',d.total!==0);$('empty').textContent=d.total===0?'Bu aramayla eşleşen doğrulanmış ürün henüz katalogda yok. İsim veya model kodunu değiştirerek deneyebilirsin.':'';$('pageLabel').textContent=`${d.page} / ${d.pages}`;$('prev').disabled=d.page<=1;$('next').disabled=d.page>=d.pages}catch(e){$('count').textContent='Bağlantı hatası';$('grid').innerHTML='';$('empty').classList.remove('hidden');$('empty').textContent='Sunucuya erişilemiyor. Python sunucusunun açık olduğundan emin ol.'}}
-async function detail(id){$('overlay').classList.remove('hidden');document.body.style.overflow='hidden';$('detail').textContent='Yükleniyor...';try{const d=await api('/api/product/'+encodeURIComponent(id)),p=d.product;$('modalTitle').textContent=p.name;const official=safeUrl(p.official_url);let html=`<p class="muted">${escapeHTML(p.brand)} • ${escapeHTML(p.category)} • Model: ${escapeHTML(p.model)}</p><p class="muted">${escapeHTML(p.verified_note||'')}</p>${official?`<a class="btn" style="display:inline-block" target="_blank" rel="noopener noreferrer" href="${escapeHTML(official)}">RESMÎ ÜRÜN SAYFASI ↗</a>`:''}<h3>Mağaza fiyat kayıtları (${d.offers.length})</h3><div class="warning">DEMO KATALOG: Bu fiyatlar örnek veridir; gerçek mağaza fiyatı veya stok garantisi değildir. Kargo ücreti bilinmiyorsa toplam karşılaştırma kesin değildir.</div>`;if(!d.offers.length){html+='<div class="empty">Bu model için henüz doğrulanmış mağaza teklifi bulunmuyor.</div>'}else{for(const o of d.offers){const url=safeUrl(o.url);const hist=o.history||[];let trend='<p class="meta">Fiyat geçmişi için birden fazla tarihli gözlem gerekiyor.</p>';if(hist.length>1){const delta=hist[hist.length-1].price-hist[0].price;const max=Math.max(...hist.map(x=>x.price),1);trend=`<p class="meta">İlk kayıt: ${money(hist[0].price)} · Son kayıt: ${money(hist[hist.length-1].price)} · ${delta<0?money(-delta)+' düşüş':delta>0?money(delta)+' artış':'Değişim yok'}</p><div class="hist">${hist.map(x=>`<div class="bar" title="${escapeHTML(x.recorded_at)} · ${money(x.price)}" style="height:${Math.max(3,x.price/max*100)}%"></div>`).join('')}</div>`}html+=`<div class="offer"><div><strong>${escapeHTML(o.store)}</strong><p>Kaynak: ${o.source==='demo_snapshot'?'DEMO kayıt (gerçek fiyat değil)':o.source==='reference_snapshot'?'Sayfada görülen fiyat, canlı değil':'İzinli katalog aktarımı'}</p><p>Gözlem: ${escapeHTML(o.observed_at)}</p><p>Kargo: ${o.shipping===null?'Bilinmiyor':money(o.shipping)}</p>${url?`<a target="_blank" rel="noopener noreferrer" href="${escapeHTML(url)}">MAĞAZADA KONTROL ET ↗</a>`:''}${trend}</div><div style="font-size:24px;font-weight:900;color:var(--accent)">${money(o.price)}</div></div>`}}$('detail').innerHTML=html}catch(e){$('detail').textContent='Ürün detayları okunamadı.'}}
-function closeModal(){$('overlay').classList.add('hidden');document.body.style.overflow=''}
-$('searchForm').addEventListener('submit',e=>{e.preventDefault();page=1;activeCategory='';$('brand').value='';$('min').value='';$('max').value='';load();$('catalog').scrollIntoView({behavior:'smooth'})});$('q').addEventListener('input',()=>{page=1;activeCategory='';$('brand').value='';$('min').value='';$('max').value='';load()});$('apply').onclick=()=>{const mi=$('min').value,ma=$('max').value;if(mi&&ma&&Number(mi)>Number(ma)){alert('En düşük fiyat daha büyük olamaz');return}activeCategory=$('category').value;page=1;load()};$('clear').onclick=()=>{$('q').value='';$('min').value='';$('max').value='';$('brand').value='';activeCategory='';page=1;load()};$('prev').onclick=()=>{if(page>1){page--;load()}};$('next').onclick=()=>{page++;load()};document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){activeCategory=b.dataset.cat;page=1;$('brand').value='';load()}const p=e.target.closest('[data-id]');if(p)detail(p.dataset.id)});$('close').onclick=closeModal;$('overlay').onclick=e=>{if(e.target===$('overlay'))closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});load();
-</script></body></html>
+"use strict";
+const PAGE_SIZE = 24;
+const $ = s => document.querySelector(s);
+const TL = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 2 });
+const TL_INT = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
+const NUM = new Intl.NumberFormat("tr-TR");
+const DF = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", year: "numeric" });
+
+const norm = t => String(t || "").toLocaleLowerCase("tr-TR")
+  .replace(/ı/g, "i").replace(/İ/g, "i")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const CAT_ICONS = {
+  "Supplement": "🥤", "Futbol": "⚽", "Basketbol": "🏀", "Koşu": "🏃",
+  "Fitness": "🏋️", "Tenis": "🎾", "Spor Giyim": "👕", "Dövüş Sporları": "🥊",
+  "Bisiklet": "🚴", "Yüzme": "🏊", "Outdoor": "🥾", "Kamp ve Aksesuar": "🏕️"
+};
+
+const SYN = {
+  kreatin: "creatine", creatine: "kreatin",
+  protein: "whey", whey: "protein",
+  corap: "corabi", corabi: "corap",
+  dambil: "dumbbell", matara: "termos"
+};
+
+// İnternet olmadığında devreye giren kategoriye özel vektörel (SVG) ürün çizimi
+function vectorFallbackSVG(category, brand) {
+  const icon = CAT_ICONS[category] || "🏅";
+  return `<div class="svg-fallback">
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="108" height="84" rx="14" fill="#18202c" stroke="#313d52" stroke-width="2"/>
+      <circle cx="60" cy="42" r="24" fill="rgba(198,244,50,0.12)" stroke="#c6f432" stroke-width="1.6"/>
+      <text x="60" y="50" text-anchor="middle" font-size="24">${icon}</text>
+      <text x="60" y="79" text-anchor="middle" fill="#949eae" font-size="9.5" font-family="sans-serif" font-weight="700">${esc(brand.slice(0, 16))}</text>
+    </svg>
+  </div>`;
+}
+
+const loadLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+let extraProducts = loadLS("apexfit:v7:extra", []);
+let extraRecords  = loadLS("apexfit:v7:records", []);
+let favs          = new Set(loadLS("apexfit:v7:favs", []));
+let compareIds    = loadLS("apexfit:v7:cmp", []);
+
+let ALL_PRODUCTS = [];
+let TOTAL_OFFERS = 0;
+let TOTAL_HISTORY = 0;
+const state = { cat: "", sub: "", q: "", page: 1, favOnly: false };
+
+function unpackCatalog() {
+  const D = window.APEXFIT_DATA;
+  if (!D) return;
+  const dates = D.dates;
+  const unpacked = D.items.map(row => {
+    const [id, name, bIdx, cIdx, sIdx, model, spec, color, imgIdx, isReal, realUrl, rawOffers] = row;
+    const brand = D.brands[bIdx];
+    const category = D.categories[cIdx];
+    const sub = D.subs[sIdx];
+    const photoId = D.images[imgIdx];
+    const img = `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=480&q=75`;
+    const officialUrl = isReal ? realUrl : (D.brandUrls[brand] || "");
+
+    const offers = rawOffers.map(o => {
+      const [stIdx, price, shipCode, obsDate, isRefSnap, histPrices] = o;
+      const [storeName, storeSearchPrefix] = D.stores[stIdx];
+      const url = isReal && realUrl ? realUrl : (storeSearchPrefix + encodeURIComponent(brand + " " + name.split("—")[0].trim()));
+      const history = histPrices.map((val, idx) => ({
+        date: histPrices.length === dates.length ? dates[idx] : obsDate,
+        price: val
+      }));
+      return {
+        store: storeName,
+        price: price,
+        shipping: shipCode < 0 ? null : shipCode,
+        date: obsDate,
+        url: url,
+        stock: true,
+        source: isRefSnap ? "dogrulandi" : "demo",
+        history: history
+      };
+    });
+
+    return {
+      id, name, brand, category, sub, model, spec, color, img, officialUrl,
+      isReal: Boolean(isReal),
+      baseOffers: offers
+    };
+  });
+
+  // Kullanıcı CSV ile ek ürün/fiyat eklediyse birleştir
+  const combined = [...unpacked, ...extraProducts.map(p => ({ ...p, baseOffers: [] }))];
+  const byId = Object.fromEntries(combined.map(p => [p.id, p]));
+
+  // Ek CSV kayıtlarını grupla
+  const extraGroups = {};
+  for (const r of extraRecords) {
+    if (!byId[r.id]) continue;
+    (extraGroups[r.id + "|" + r.store] ??= []).push(r);
+  }
+
+  TOTAL_OFFERS = 0;
+  TOTAL_HISTORY = 0;
+
+  for (const p of combined) {
+    const offerMap = {};
+    for (const bo of p.baseOffers) {
+      offerMap[bo.store] = { ...bo, history: [...bo.history] };
+    }
+    for (const [key, arr] of Object.entries(extraGroups)) {
+      const [pid, stName] = key.split("|");
+      if (pid !== p.id) continue;
+      arr.sort((a, b) => a.date.localeCompare(b.date));
+      const last = arr[arr.length - 1];
+      if (offerMap[stName]) {
+        for (const rec of arr) {
+          if (!offerMap[stName].history.some(h => h.date === rec.date)) {
+            offerMap[stName].history.push({ date: rec.date, price: rec.price });
+          }
+        }
+        offerMap[stName].history.sort((a, b) => a.date.localeCompare(b.date));
+        offerMap[stName].price = last.price;
+        offerMap[stName].shipping = last.shipping;
+        offerMap[stName].date = last.date;
+        offerMap[stName].stock = last.stock !== "yok";
+        offerMap[stName].source = last.source;
+        if (last.url) offerMap[stName].url = last.url;
+      } else {
+        offerMap[stName] = {
+          store: stName,
+          price: last.price,
+          shipping: last.shipping,
+          date: last.date,
+          url: last.url,
+          stock: last.stock !== "yok",
+          source: last.source,
+          history: arr.map(x => ({ date: x.date, price: x.price }))
+        };
+      }
+      if (last.source === "dogrulandi") p.isReal = true;
+    }
+
+    p.offers = Object.values(offerMap).sort((a, b) => (b.stock - a.stock) || (a.price - b.price));
+    TOTAL_OFFERS += p.offers.length;
+    for (const o of p.offers) TOTAL_HISTORY += o.history.length;
+
+    const inStock = p.offers.filter(o => o.stock);
+    p.best = inStock.length ? Math.min(...inStock.map(o => o.price)) : null;
+    p.high = inStock.length ? Math.max(...inStock.map(o => o.price)) : null;
+    p.hasFreeShip = inStock.some(o => o.shipping === 0);
+
+    let maxDrop = 0;
+    let maxDropPct = 0;
+    for (const o of inStock) {
+      if (o.history.length > 1) {
+        const prev = o.history[o.history.length - 2].price;
+        const curr = o.history[o.history.length - 1].price;
+        if (prev > curr) {
+          const diff = prev - curr;
+          if (diff > maxDrop) {
+            maxDrop = diff;
+            maxDropPct = Math.round((diff / prev) * 100);
+          }
+        }
+      }
+    }
+    p.drop = maxDrop;
+    p.dropPct = maxDropPct;
+    p.searchText = norm([p.name, p.brand, p.category, p.sub, p.model, p.spec, p.color].join(" "));
+  }
+
+  ALL_PRODUCTS = combined;
+
+  $("#sP").textContent = NUM.format(ALL_PRODUCTS.length);
+  $("#sO").textContent = NUM.format(TOTAL_OFFERS);
+  $("#sB").textContent = NUM.format(new Set(ALL_PRODUCTS.map(p => p.brand)).size);
+  $("#sC").textContent = NUM.format(D.categories.length);
+  $("#sH").textContent = NUM.format(TOTAL_HISTORY);
+
+  const bSel = $("#brand");
+  const prevB = bSel.value;
+  bSel.length = 1;
+  [...new Set(ALL_PRODUCTS.map(p => p.brand))]
+    .sort((a, b) => a.localeCompare(b, "tr"))
+    .forEach(b => bSel.add(new Option(b, b)));
+  bSel.value = prevB;
+}
+
+function renderMedia(p, eager = false) {
+  const fb = vectorFallbackSVG(p.category, p.brand).replace(/"/g, "&quot;");
+  return `<div class="art">
+    <img ${eager ? "" : 'loading="lazy"'} decoding="async" src="${esc(p.img)}" alt="${esc(p.brand + " " + p.name)}"
+         onerror="this.outerHTML='${fb}'">
+  </div>`;
+}
+
+function renderCategories() {
+  const cats = window.APEXFIT_DATA ? window.APEXFIT_DATA.categories : [];
+  $("#cats").innerHTML = ["", ...cats].map(c =>
+    `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${state.cat === c}">` +
+    `${c ? (CAT_ICONS[c] || "🏅") + " " + esc(c) : "Tüm Kategoriler"}</button>`
+  ).join("");
+
+  const subCounts = {};
+  for (const p of ALL_PRODUCTS) {
+    if (!state.cat || p.category === state.cat) {
+      subCounts[p.sub] = (subCounts[p.sub] || 0) + 1;
+    }
+  }
+  const subs = Object.keys(subCounts).sort((a, b) => a.localeCompare(b, "tr"));
+  const totalInCat = Object.values(subCounts).reduce((a, b) => a + b, 0);
+
+  $("#subs").innerHTML = [
+    `<label class="chk"><input type="radio" name="sub" value="" ${!state.sub ? "checked" : ""}> Tümü <small>${NUM.format(totalInCat)}</small></label>`,
+    ...subs.map(s =>
+      `<label class="chk"><input type="radio" name="sub" value="${esc(s)}" ${state.sub === s ? "checked" : ""}> ${esc(s)} <small>${subCounts[s]}</small></label>`
+    )
+  ].join("");
+}
+
+function expandToken(tok) {
+  const alts = new Set([tok]);
+  if (SYN[tok]) alts.add(SYN[tok]);
+  const soft = { p: "b", t: "d", k: "g" };
+  if (tok.length > 2 && soft[tok[tok.length - 1]]) {
+    alts.add(tok.slice(0, -1) + soft[tok[tok.length - 1]]);
+  }
+  return [...alts];
+}
+
+function filteredList() {
+  const terms = norm(state.q).split(/\s+/).filter(Boolean).map(expandToken);
+  const br = $("#brand").value;
+  const mn = $("#min").valueAsNumber;
+  const mx = $("#max").valueAsNumber;
+  const onlyDrop = $("#onlyDrop").checked;
+  const onlyFree = $("#onlyFreeShip").checked;
+  const onlyReal = $("#onlyReal").checked;
+
+  const res = ALL_PRODUCTS.filter(p =>
+    (!state.favOnly || favs.has(p.id)) &&
+    (!state.cat || p.category === state.cat) &&
+    (!state.sub || p.sub === state.sub) &&
+    (!br || p.brand === br) &&
+    (!onlyDrop || p.drop > 0) &&
+    (!onlyFree || p.hasFreeShip) &&
+    (!onlyReal || p.isReal) &&
+    (isNaN(mn) || (p.best != null && p.best >= mn)) &&
+    (isNaN(mx) || (p.best != null && p.best <= mx)) &&
+    terms.every(alts => alts.some(t => p.searchText.includes(t)))
+  );
+
+  const sortKey = $("#sort").value;
+  const noPrice = x => x.best == null ? 1 : 0;
+  const comparators = {
+    feat: (a, b) => (b.isReal - a.isReal) || (b.offers.length - a.offers.length) || a.name.localeCompare(b.name, "tr"),
+    low:  (a, b) => (noPrice(a) - noPrice(b)) || (a.best - b.best),
+    high: (a, b) => (noPrice(a) - noPrice(b)) || (b.best - a.best),
+    drop: (a, b) => (b.drop - a.drop) || (a.best - b.best),
+    az:   (a, b) => a.name.localeCompare(b.name, "tr")
+  };
+  return res.sort(comparators[sortKey] || comparators.feat);
+}
+
+function buildPager(current, totalPages) {
+  if (totalPages <= 1) return "";
+  const pages = new Set([1, totalPages, current - 1, current, current + 1].filter(p => p >= 1 && p <= totalPages));
+  const sorted = [...pages].sort((a, b) => a - b);
+  let html = `<button class="chip" type="button" data-pg="${Math.max(1, current - 1)}" ${current <= 1 ? "disabled" : ""}>← Önceki</button>`;
+  let prev = 0;
+  for (const p of sorted) {
+    if (p - prev > 1) html += `<span style="color:var(--mut);padding:0 4px">…</span>`;
+    html += `<button class="chip" type="button" data-pg="${p}" aria-pressed="${p === current}">${p}</button>`;
+    prev = p;
+  }
+  html += `<button class="chip" type="button" data-pg="${Math.min(totalPages, current + 1)}" ${current >= totalPages ? "disabled" : ""}>Sonraki →</button>`;
+  return html;
+}
+
+function updateCompareUI() {
+  $("#cmpN").textContent = compareIds.length;
+  $("#cmpBarCount").textContent = compareIds.length;
+  $("#cmpBar").classList.toggle("show", compareIds.length > 0);
+}
+
+function render() {
+  renderCategories();
+  const list = filteredList();
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  state.page = Math.max(1, Math.min(state.page, pages));
+
+  $("#title").firstChild.textContent = (state.favOnly ? "♥ Favorilerim" : (state.sub || state.cat || "Tüm Ürünler")) + " ";
+  $("#cnt").textContent = `(${NUM.format(list.length)} ürün)`;
+  $("#favN").textContent = favs.size;
+  $("#favBtn").classList.toggle("active-toggle", state.favOnly);
+  updateCompareUI();
+
+  const slice = list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+  $("#grid").innerHTML = slice.map(p => {
+    const inCmp = compareIds.includes(p.id);
+    const srcTag = p.isReal
+      ? `<span class="src-tag src-real">✓ KAYNAK KAYDI</span>`
+      : `<span class="src-tag src-demo">DEMO ÜRÜN</span>`;
+    const dropTag = p.dropPct > 0 ? `<span class="drop-tag">▼ %${p.dropPct} Düşüş</span>` : "";
+
+    return `<article class="card" data-id="${esc(p.id)}">
+      <div style="position:relative">
+        ${srcTag}
+        ${dropTag}
+        <div class="card-actions">
+          <button class="icon-btn" type="button" data-fav="${esc(p.id)}" title="Favorilere ekle">${favs.has(p.id) ? "❤️" : "🤍"}</button>
+          <button class="icon-btn ${inCmp ? "on" : ""}" type="button" data-cmp="${esc(p.id)}" title="Karşılaştırmaya ekle">⚖</button>
+        </div>
+        ${renderMedia(p)}
+      </div>
+      <div class="cb">
+        <span class="meta">${esc(p.brand)}</span>
+        <h3>${esc(p.name)}</h3>
+        <span class="sub-meta">${esc(p.sub)} · Kod: ${esc(p.model || "—")}</span>
+        <div class="price-row">
+          <div class="price">
+            ${p.best != null ? `<small>En düşük (${p.isReal ? "kaynak" : "demo"})</small>${TL_INT.format(p.best)}` : `<small>Fiyat</small>—`}
+          </div>
+          <span class="store-pill">${p.offers.length} mağaza</span>
+        </div>
+      </div>
+    </article>`;
+  }).join("") || `<div class="empty"><b>Eşleşen spor ürünü bulunamadı.</b><br>Arama terimini değiştirebilir veya filtreleri sıfırlayabilirsiniz.</div>`;
+
+  $("#pager").innerHTML = buildPager(state.page, pages);
+}
+
+function shipLabel(s) {
+  if (s === 0) return `<span style="color:var(--ok)">Ücretsiz kargo</span>`;
+  if (s === null || s === undefined) return `Kargo mağazada görülür`;
+  return `+${TL.format(s)} kargo`;
+}
+
+function openProduct(id, push = true) {
+  const p = ALL_PRODUCTS.find(x => x.id === id);
+  if (!p) return goHome();
+  if (push) location.hash = "urun/" + encodeURIComponent(id);
+  document.body.classList.add("detail");
+  scrollTo(0, 0);
+  document.title = `${p.brand} ${p.name} · ApexFit`;
+
+  const o = p.offers;
+  const spread = (p.best != null && p.high != null && p.high > p.best) ? (p.high - p.best) : 0;
+
+  $("#pageIn").innerHTML = `
+    <div class="crumb">
+      <a onclick="goHome()">← Kataloğa Dön</a> › <span>${esc(p.category)}</span> › <span>${esc(p.sub)}</span>
+    </div>
+    <div class="pd">
+      <div>
+        <div class="pd-media">
+          ${renderMedia(p, true)}
+          <div class="img-caption">
+            ${p.isReal ? "✓ Kaynak sayfası doğrulanmış model kaydı." : "Bilgi: Açık lisanslı temsilî kategori fotoğrafı (Unsplash). İzinli ürün görseli CSV ile eklenebilir."}
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="meta">${esc(p.brand)} · ${esc(p.category)}</span>
+        <h1>${esc(p.name)}</h1>
+        ${p.isReal
+          ? `<span class="badge b-ok">✓ Doğrulanmış Kaynak Kaydı · ${o.length} Mağaza</span>`
+          : `<span class="badge b-demo">DEMO Fiyat Kaydı · ${o.length} Mağaza</span>`}
+
+        <div class="summary-strip">
+          <div class="sum-box"><small>En Düşük Fiyat</small><b class="lime">${p.best != null ? TL.format(p.best) : "—"}</b></div>
+          <div class="sum-box"><small>En Yüksek Fiyat</small><b>${p.high != null ? TL.format(p.high) : "—"}</b></div>
+          <div class="sum-box"><small>Mağaza Fiyat Farkı</small><b class="lime">${spread > 0 ? TL.format(spread) + " avantaj" : "Tek fiyat"}</b></div>
+        </div>
+
+        <div class="specs">
+          <span>Marka</span><b>${esc(p.brand)}</b>
+          <span>Alt Kategori</span><b>${esc(p.sub)}</b>
+          <span>Model Kodu</span><b>${esc(p.model || "—")}</b>
+          <span>Renk</span><b>${esc(p.color || "Standart")}</b>
+          <span>Teknik Özellik</span><b>${esc(p.spec || "—")}</b>
+          <span>ApexFit ID</span><b><code>${esc(p.id)}</code></b>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn ghost" type="button" data-fav="${esc(p.id)}">${favs.has(p.id) ? "❤️ Favorilerde" : "🤍 Favorilere Ekle"}</button>
+          <button class="btn ghost" type="button" data-cmp="${esc(p.id)}">⚖ Karşılaştırmaya Ekle</button>
+          ${p.officialUrl ? `<a class="btn ghost" target="_blank" rel="noopener noreferrer" href="${esc(p.officialUrl)}">Resmî Marka / Ürün Sayfası ↗</a>` : ""}
+        </div>
+
+        <div class="box">
+          <h3 style="margin:0 0 6px">Mağaza Fiyat Teklifleri (${o.length})</h3>
+          <p style="margin:0 0 10px;font-size:12.5px;color:var(--mut)">
+            ${p.isReal ? "Kaynak sayfasında gözlemlenen tarihli kayıttır; anlık stok mağazada teyit edilmelidir." : "DEMO KATALOG: Aşağıdaki fiyatlar örnek karşılaştırma verisidir; kargo ücreti bilinmeyen teklifler kargo dahil sıralamada öne geçirilmez."}
+          </p>
+          ${o.map((x, idx) => `
+            <div class="offer ${idx === 0 && x.stock ? "best" : ""}">
+              <div>
+                <b>${esc(x.store)}</b>
+                ${idx === 0 && x.stock && o.length > 1 ? ` <span class="badge b-ok" style="margin-left:6px">En Uygun</span>` : ""}
+                <small>Kayıt tarihi: ${DF.format(new Date(x.date))} · Kaynak: ${x.source === "dogrulandi" ? "Kaynak sayfası" : "DEMO kayıt"}${!x.stock ? ' · <span style="color:var(--bad)">Stokta yok</span>' : ""}</small>
+              </div>
+              <div class="p">
+                ${TL.format(x.price)}
+                <span class="ship">${shipLabel(x.shipping)}</span>
+              </div>
+              ${x.url ? `<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">Mağazada Gör ↗</a>` : `<span></span>`}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+
+    ${o.some(x => x.history.length > 1) ? `
+      <div class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <h3 style="margin:0">Tarihli Fiyat Geçmişi Grafiği</h3>
+          <select id="hs" style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px">
+            ${o.map((x, i) => x.history.length > 1 ? `<option value="${i}">${esc(x.store)} (${x.history.length} gözlem)</option>` : "").join("")}
+          </select>
+        </div>
+        <div id="hd" style="margin:10px 0;font-size:13.5px"></div>
+        <canvas id="ch"></canvas>
+      </div>
+    ` : `
+      <div class="box">
+        <h3 style="margin:0 0 6px">Tarihli Fiyat Geçmişi</h3>
+        <p style="margin:0;color:var(--mut);font-size:13.5px">Bu modelde tek tarihli kaynak gözlemi (${o[0] ? esc(o[0].date) : "—"}) bulunuyor. CSV içe aktarma aracıyla yeni tarihli gözlem eklendiğinde değişim grafiği otomatik çizilir.</p>
+      </div>
+    `}
+
+    ${(() => {
+      const rel = ALL_PRODUCTS.filter(x => x.sub === p.sub && x.id !== p.id).slice(0, 4);
+      if (!rel.length) return "";
+      return `<h3 style="margin:34px 0 14px">Benzer ${esc(p.sub)} Modelleri</h3>
+        <div class="grid">
+          ${rel.map(x => `
+            <article class="card" data-id="${esc(x.id)}">
+              ${renderMedia(x)}
+              <div class="cb">
+                <span class="meta">${esc(x.brand)}</span>
+                <h3>${esc(x.name)}</h3>
+                <div class="price-row">
+                  <div class="price">${x.best != null ? TL_INT.format(x.best) : "—"}</div>
+                  <span class="store-pill">${x.offers.length} mağaza</span>
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>`;
+    })()}
+  `;
+
+  const hs = $("#hs");
+  if (hs) {
+    const draw = () => drawChart(o[Number(hs.value)].history);
+    hs.onchange = draw;
+    draw();
+  }
+}
+
+function drawChart(h) {
+  const first = h[0].price;
+  const prev = h[h.length - 2].price;
+  const curr = h[h.length - 1].price;
+  const diff = prev - curr;
+  const totalDiff = first - curr;
+
+  $("#hd").innerHTML =
+    `İlk kayıt (${h[0].date}): <b>${TL.format(first)}</b> · Son önceki: <b>${TL.format(prev)}</b> · Güncel kayıt (${h[h.length - 1].date}): <b>${TL.format(curr)}</b> · ` +
+    (diff > 0 ? `<b class="delta-down">▼ ${TL.format(diff)} son dönem düşüş</b>` :
+     diff < 0 ? `<b class="delta-up">▲ ${TL.format(-diff)} son dönem artış</b>` : `Son dönemde değişim yok`) +
+    (totalDiff !== 0 ? ` <span style="color:var(--mut)">(İlk kayda göre ${totalDiff > 0 ? TL.format(totalDiff) + " daha uygun" : TL.format(-totalDiff) + " daha yüksek"})</span>` : "");
+
+  const c = $("#ch");
+  if (!c) return;
+  const w = Math.max(300, c.clientWidth || 640);
+  const H = 215;
+  const r = window.devicePixelRatio || 1;
+  c.width = w * r;
+  c.height = H * r;
+  const ctx = c.getContext("2d");
+  ctx.scale(r, r);
+
+  const prices = h.map(s => s.price);
+  const lo = Math.min(...prices);
+  const hi = Math.max(...prices);
+  const padL = 68, padR = 26, padT = 26, padB = 34;
+  const X = i => padL + i * (w - padL - padR) / Math.max(1, h.length - 1);
+  const Y = v => (H - padB) - (hi === lo ? 0.5 : (v - lo) / (hi - lo)) * (H - padT - padB);
+
+  ctx.font = "11.5px system-ui, sans-serif";
+  ctx.strokeStyle = "#252b36";
+  ctx.lineWidth = 1;
+  [lo, (lo + hi) / 2, hi].forEach(v => {
+    const y = Y(v);
+    ctx.beginPath();
+    ctx.moveTo(padL - 6, y);
+    ctx.lineTo(w - padR, y);
+    ctx.stroke();
+    ctx.fillStyle = "#949eae";
+    ctx.textAlign = "right";
+    ctx.fillText(TL_INT.format(Math.round(v)), padL - 10, y + 4);
+  });
+
+  // Alt alan dolgusu
+  const grad = ctx.createLinearGradient(0, padT, 0, H - padB);
+  grad.addColorStop(0, "rgba(198,244,50,0.25)");
+  grad.addColorStop(1, "rgba(198,244,50,0.0)");
+  ctx.beginPath();
+  h.forEach((s, i) => i ? ctx.lineTo(X(i), Y(s.price)) : ctx.moveTo(X(i), Y(s.price)));
+  ctx.lineTo(X(h.length - 1), H - padB);
+  ctx.lineTo(X(0), H - padB);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Çizgi
+  ctx.strokeStyle = "#c6f432";
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  h.forEach((s, i) => i ? ctx.lineTo(X(i), Y(s.price)) : ctx.moveTo(X(i), Y(s.price)));
+  ctx.stroke();
+
+  // Noktalar ve tarih etiketleri
+  h.forEach((s, i) => {
+    const px = X(i), py = Y(s.price);
+    ctx.fillStyle = "#090b0e";
+    ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#c6f432";
+    ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.textAlign = "center";
+    ctx.fillText(TL_INT.format(s.price), px, py - 10);
+    ctx.fillStyle = "#949eae";
+    ctx.fillText(s.date.slice(5), px, H - 10);
+  });
+}
+
+function goHome() {
+  document.body.classList.remove("detail");
+  document.title = "ApexFit · Spor Ürünleri Keşif ve Fiyat Karşılaştırma Platformu";
+  if (location.hash) history.pushState("", document.title, location.pathname + location.search);
+  render();
+}
+
+function showCompareModal() {
+  const items = compareIds.map(id => ALL_PRODUCTS.find(p => p.id === id)).filter(Boolean);
+  if (!items.length) return;
+  $("#cmpBody").innerHTML = `
+    <table class="cmp-table">
+      <tr>
+        <th>Özellik</th>
+        ${items.map(p => `<td><b>${esc(p.brand)}</b><br><a style="color:var(--acc);cursor:pointer" onclick="cmpDlg.close();openProduct('${esc(p.id)}')">${esc(p.name)}</a></td>`).join("")}
+      </tr>
+      <tr><th>Kategori</th>${items.map(p => `<td>${esc(p.category)} › ${esc(p.sub)}</td>`).join("")}</tr>
+      <tr><th>Model Kodu</th>${items.map(p => `<td><code>${esc(p.model || "—")}</code></td>`).join("")}</tr>
+      <tr><th>En Düşük Fiyat</th>${items.map(p => `<td><b style="color:var(--acc);font-size:17px">${p.best != null ? TL.format(p.best) : "—"}</b></td>`).join("")}</tr>
+      <tr><th>En Yüksek Fiyat</th>${items.map(p => `<td>${p.high != null ? TL.format(p.high) : "—"}</td>`).join("")}</tr>
+      <tr><th>Mağaza Sayısı</th>${items.map(p => `<td>${p.offers.length} mağaza</td>`).join("")}</tr>
+      <tr><th>Ücretsiz Kargo</th>${items.map(p => `<td>${p.hasFreeShip ? "✓ Var" : "Mağazaya göre"}</td>`).join("")}</tr>
+      <tr><th>Veri Kaynağı</th>${items.map(p => `<td>${p.isReal ? "✓ Kaynak Kaydı" : "DEMO Veri"}</td>`).join("")}</tr>
+      <tr><th>Açıklama</th>${items.map(p => `<td>${esc(p.spec || "—")}</td>`).join("")}</tr>
+    </table>
+  `;
+  $("#cmpDlg").showModal();
+}
+
+// ---- CSV İçe / Dışa Aktarma ----
+function parseCSV(t) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) {
+      if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === "," || c === ";") { row.push(f); f = ""; }
+    else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+    else if (c !== "\r") f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+
+function doImport(text) {
+  const rows = parseCSV(text.replace(/^\uFEFF/, ""));
+  if (rows.length < 2) return showLog("CSV dosyası boş veya başlık satırı eksik.", true);
+  const H = rows[0].map(h => norm(h.trim()));
+  const col = (r, k) => { const idx = H.indexOf(k); return idx >= 0 ? (r[idx] || "").trim() : ""; };
+
+  const known = new Set(ALL_PRODUCTS.map(p => p.id));
+  const recKeys = new Set(extraRecords.map(r => `${r.id}|${r.store}|${r.date}`));
+  let ok = 0, newProd = 0, dup = 0, errs = [];
+
+  rows.slice(1).forEach((r, idx) => {
+    const line = idx + 2;
+    let id = col(r, "id");
+    const brand = col(r, "marka") || col(r, "brand");
+    const pname = col(r, "urun") || col(r, "name");
+    const cat = col(r, "kategori") || col(r, "category");
+    if (!id && brand && pname) id = slug(brand + "-" + pname);
+    if (!id) { errs.push(`${line}. satır: ürün id eksik.`); return; }
+
+    if (!known.has(id)) {
+      if (brand && pname && cat) {
+        extraProducts.push({
+          id, brand, name: pname, category: cat,
+          sub: col(r, "altkategori") || col(r, "sub") || cat,
+          model: col(r, "model") || id.slice(0, 16).toUpperCase(),
+          spec: col(r, "ozellik") || col(r, "spec") || "",
+          color: col(r, "renk") || "Standart",
+          img: col(r, "gorsel") || "",
+          officialUrl: "",
+          isReal: norm(col(r, "kaynak")) === "dogrulandi"
+        });
+        known.add(id);
+        newProd++;
+      } else {
+        errs.push(`${line}. satır: '${id}' katalogda yok (yeni ürün için marka, urun, kategori sütunlarını doldurun).`);
+        return;
+      }
+    }
+
+    const store = col(r, "magaza") || col(r, "store");
+    const rawP = (col(r, "fiyat") || col(r, "price")).replace(/\./g, "").replace(",", ".");
+    const price = parseFloat(rawP);
+    const date = (col(r, "tarih") || col(r, "observed_at") || new Date().toISOString().slice(0, 10)).slice(0, 10);
+    const rawShip = col(r, "kargo") || col(r, "shipping");
+    const shipping = rawShip === "" ? null : parseFloat(rawShip.replace(",", "."));
+
+    if (!store || !(price > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      errs.push(`${line}. satır: mağaza, fiyat veya tarih (YYYY-AA-GG) geçersiz.`);
+      return;
+    }
+    const key = `${id}|${store}|${date}`;
+    if (recKeys.has(key)) { dup++; return; }
+    recKeys.add(key);
+
+    extraRecords.push({
+      id, store, price, shipping: isNaN(shipping) ? null : shipping, date,
+      url: col(r, "url") || col(r, "offer_url"),
+      stock: norm(col(r, "stok")) === "yok" ? "yok" : "var",
+      source: norm(col(r, "kaynak")) === "dogrulandi" ? "dogrulandi" : "demo"
+    });
+    ok++;
+  });
+
+  saveLS("apexfit:v7:extra", extraProducts);
+  saveLS("apexfit:v7:records", extraRecords);
+  unpackCatalog();
+  render();
+  showLog(`✔ ${ok} fiyat kaydı ve ${newProd} yeni ürün eklendi (${dup} mükerrer satır atlandı).` +
+    (errs.length ? `<br>${errs.slice(0, 8).map(esc).join("<br>")}` : ""), errs.length > 0 && ok === 0);
+}
+
+function showLog(msg, bad) {
+  $("#log").innerHTML = `<p style="color:${bad ? "var(--bad)" : "var(--acc)"}">${msg}</p>`;
+}
+
+function downloadCSV(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + text], { type: "text/csv;charset=utf-8" }));
+  a.download = name;
+  a.click();
+}
+
+// ---- Olay Dinleyicileri ----
+document.addEventListener("click", e => {
+  const qtag = e.target.closest("[data-q]");
+  if (qtag) {
+    $("#q").value = qtag.dataset.q;
+    state.q = qtag.dataset.q;
+    state.page = 1;
+    goHome();
+    $("#grid").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const fv = e.target.closest("[data-fav]");
+  if (fv) {
+    e.stopPropagation();
+    const id = fv.dataset.fav;
+    favs.has(id) ? favs.delete(id) : favs.add(id);
+    saveLS("apexfit:v7:favs", [...favs]);
+    document.body.classList.contains("detail") ? openProduct(id, false) : render();
+    return;
+  }
+  const cm = e.target.closest("[data-cmp]");
+  if (cm) {
+    e.stopPropagation();
+    const id = cm.dataset.cmp;
+    if (compareIds.includes(id)) {
+      compareIds = compareIds.filter(x => x !== id);
+    } else {
+      if (compareIds.length >= 3) {
+        alert("Yan yana karşılaştırmaya en fazla 3 ürün ekleyebilirsiniz.");
+        return;
+      }
+      compareIds.push(id);
+    }
+    saveLS("apexfit:v7:cmp", compareIds);
+    updateCompareUI();
+    if (!document.body.classList.contains("detail")) render();
+    return;
+  }
+  const catBtn = e.target.closest("[data-c]");
+  if (catBtn) {
+    state.cat = catBtn.dataset.c;
+    state.sub = "";
+    state.page = 1;
+    state.favOnly = false;
+    render();
+    return;
+  }
+  const pgBtn = e.target.closest("[data-pg]");
+  if (pgBtn && !pgBtn.disabled) {
+    state.page = Number(pgBtn.dataset.pg);
+    render();
+    $("#grid").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const card = e.target.closest(".card");
+  if (card) openProduct(card.dataset.id);
+});
+
+$("#subs").addEventListener("change", e => { state.sub = e.target.value; state.page = 1; render(); });
+["brand", "min", "max", "sort", "onlyDrop", "onlyFreeShip", "onlyReal"].forEach(id =>
+  $("#" + id).addEventListener("input", () => { state.page = 1; render(); })
+);
+$("#q").addEventListener("input", e => {
+  state.q = e.target.value;
+  state.page = 1;
+  if (!document.body.classList.contains("detail")) render();
+});
+$("#sf").addEventListener("submit", e => {
+  e.preventDefault();
+  state.q = $("#q").value;
+  state.page = 1;
+  goHome();
+  $("#grid").scrollIntoView({ behavior: "smooth" });
+});
+$("#reset").onclick = () => {
+  Object.assign(state, { cat: "", sub: "", q: "", page: 1, favOnly: false });
+  $("#q").value = "";
+  ["brand", "min", "max"].forEach(id => $("#" + id).value = "");
+  ["onlyDrop", "onlyFreeShip", "onlyReal"].forEach(id => $("#" + id).checked = false);
+  $("#sort").value = "feat";
+  render();
+};
+$("#favBtn").onclick = () => { state.favOnly = !state.favOnly; state.page = 1; goHome(); };
+$("#cmpTopBtn").onclick = () => {
+  if (!compareIds.length) { alert("Karşılaştırmak istediğiniz ürün kartlarının sağ üstündeki ⚖ simgesine tıklayın (en fazla 3 ürün)."); return; }
+  showCompareModal();
+};
+$("#openCmpBtn").onclick = showCompareModal;
+$("#clearCmpBtn").onclick = () => { compareIds = []; saveLS("apexfit:v7:cmp", []); render(); };
+
+const imp = $("#imp");
+const cmpDlg = $("#cmpDlg");
+$("#impBtn").onclick = () => { $("#log").innerHTML = ""; imp.showModal(); };
+$("#file").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(doImport); e.target.value = ""; };
+$("#tpl").onclick = () => downloadCSV(
+  "apexfit-v7-sablon.csv",
+  "id,magaza,fiyat,kargo,tarih,url,stok,kaynak,marka,urun,kategori,altkategori,ozellik,gorsel\n" +
+  "adidas-JS0349,Adidas Türkiye,2299,0,2026-12-15,https://www.adidas.com.tr/,var,dogrulandi,,,,,,\n"
+);
+$("#exp").onclick = () => downloadCSV(
+  "apexfit-eklenen-kayitlar.csv",
+  "id,magaza,fiyat,kargo,tarih,url,stok,kaynak\n" +
+  extraRecords.map(r => [r.id, r.store, r.price, r.shipping ?? "", r.date, r.url, r.stock, r.source].join(",")).join("\n")
+);
+$("#wipe").onclick = () => {
+  if (confirm("Tarayıcıya CSV ile içe aktarılan ek fiyat ve ürünler sıfırlansın mı?")) {
+    extraProducts = []; extraRecords = [];
+    saveLS("apexfit:v7:extra", []); saveLS("apexfit:v7:records", []);
+    unpackCatalog(); render(); showLog("İçe aktarılan ek veriler temizlendi.", false);
+  }
+};
+
+window.addEventListener("hashchange", () => {
+  const m = location.hash.match(/^#urun\/(.+)/);
+  m ? openProduct(decodeURIComponent(m[1]), false) : goHome();
+});
+
+// Çalışma modunu algıla (Çift tıklama file:/// veya Python SQLite sunucusu http://127.0.0.1:8848)
+if (location.protocol.startsWith("http")) {
+  fetch("/api/health").then(r => {
+    if (r.ok) $("#modeBadge").textContent = "● Python + SQLite Sunucu Bağlı (7.005 Ürün)";
+  }).catch(() => {});
+}
+
+unpackCatalog();
+const initMatch = location.hash.match(/^#urun\/(.+)/);
+initMatch ? openProduct(decodeURIComponent(initMatch[1]), false) : render();
+</script>
+</body>
+</html>
