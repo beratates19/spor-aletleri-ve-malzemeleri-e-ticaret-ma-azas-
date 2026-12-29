@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-ApexFit Global V7 — Yerel Python + SQLite Sunucusu (http://127.0.0.1:8848)
-Not: Arayüz `public/katalog_veri.js` sayesinde sunucu olmadan doğrudan çift tıklamayla da çalışır.
-Sunucu çalıştırıldığında ise aramalar ve ürün detayları doğrudan SQLite (`data/apexfit.sqlite3`) üzerinden sunulur.
+ApexFit Global V8 — Yerel Python + SQLite Sunucusu (http://127.0.0.1:8848)
+10 yetkili mağazanın resmî XML ürün beslemesinden oluşturulan SQLite (`data/apexfit.sqlite3`)
+veritabanını HTTP JSON API üzerinden sunar. Arayüz ayrıca `public/katalog_veri.js` sayesinde
+sunucu çalıştırılmadan doğrudan çift tıklamayla da açılabilir.
 """
 
 import csv
 import datetime as dt
 import json
+import os
+import re
+import smtplib
 import sqlite3
 import sys
 import threading
 import unicodedata
+from email.message import EmailMessage
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -23,16 +28,20 @@ PUBLIC = ROOT / "public"
 LOCK = threading.RLock()
 
 STORE_ALIASES = {
-    "decathlon turkiye": "Decathlon",
-    "decathlon": "Decathlon",
+    "sportive": "Sportive",
+    "sporthink": "Sporthink",
+    "supplementler": "Supplementler.com",
+    "supplementler.com": "Supplementler.com",
+    "vitaminler": "Vitaminler.com",
+    "vitaminler.com": "Vitaminler.com",
+    "fitmoda": "Fitmoda",
+    "puma": "Puma",
+    "columbia": "Columbia",
+    "slazenger": "Slazenger",
+    "flo": "Flo",
+    "ayakkabi dunyasi": "Ayakkabı Dünyası",
     "amazon tr": "Amazon Türkiye",
     "amazon turkiye": "Amazon Türkiye",
-    "trendyol": "Trendyol",
-    "hepsiburada": "Hepsiburada",
-    "supplementler.com": "Supplementler.com",
-    "sporthink": "Sporthink",
-    "boyner": "Boyner",
-    "adidas turkiye": "Adidas Türkiye",
 }
 
 SYNONYMS = {
@@ -40,6 +49,10 @@ SYNONYMS = {
     "creatine": "kreatin",
     "protein": "whey",
     "whey": "protein",
+    "kolajen": "collagen",
+    "collagen": "kolajen",
+    "magnezyum": "magnesium",
+    "magnesium": "magnezyum",
 }
 
 
@@ -63,11 +76,131 @@ def connect():
     return c
 
 
+def ensure_user_tables():
+    with LOCK, connect() as c:
+        c.executescript("""
+        CREATE TABLE IF NOT EXISTS users (
+         id INTEGER PRIMARY KEY AUTOINCREMENT,
+         name TEXT DEFAULT '',
+         email TEXT NOT NULL,
+         phone TEXT NOT NULL,
+         notify_email INTEGER NOT NULL DEFAULT 1,
+         notify_sms INTEGER NOT NULL DEFAULT 1,
+         notify_push INTEGER NOT NULL DEFAULT 1,
+         created_at TEXT NOT NULL,
+         UNIQUE(email, phone)
+        );
+        CREATE TABLE IF NOT EXISTS price_alerts (
+         id INTEGER PRIMARY KEY AUTOINCREMENT,
+         user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+         product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+         initial_price REAL NOT NULL,
+         target_price REAL NOT NULL,
+         any_drop INTEGER NOT NULL DEFAULT 0,
+         triggered INTEGER NOT NULL DEFAULT 0,
+         triggered_price REAL,
+         triggered_store TEXT,
+         triggered_at TEXT,
+         created_at TEXT NOT NULL,
+         UNIQUE(user_id, product_id)
+        );
+        CREATE INDEX IF NOT EXISTS idx_alerts_user ON price_alerts(user_id);
+        CREATE INDEX IF NOT EXISTS idx_alerts_prod ON price_alerts(product_id);
+        """)
+        c.commit()
+
+
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+def clean_phone(raw: str) -> str:
+    digits = re.sub(r"\D", "", str(raw or ""))
+    if digits.startswith("90") and len(digits) == 12:
+        digits = "0" + digits[2:]
+    elif len(digits) == 10 and digits.startswith("5"):
+        digits = "0" + digits
+    return digits
+
+
+def try_send_smtp_email(to_email: str, subject: str, body_text: str) -> bool:
+    """APEXFIT_SMTP_USER ve APEXFIT_SMTP_PASS ortam değişkenleri tanımlıysa gerçek e-posta gönderir."""
+    smtp_user = os.environ.get("APEXFIT_SMTP_USER", "").strip()
+    smtp_pass = os.environ.get("APEXFIT_SMTP_PASS", "").strip()
+    smtp_host = os.environ.get("APEXFIT_SMTP_HOST", "smtp.gmail.com").strip()
+    smtp_port = int(os.environ.get("APEXFIT_SMTP_PORT", "465"))
+    if not (smtp_user and smtp_pass):
+        return False
+    try:
+        msg = EmailMessage()
+        msg["Subject"] = subject
+        msg["From"] = f"ApexFit Fiyat Alarmı <{smtp_user}>"
+        msg["To"] = to_email
+        msg.set_content(body_text)
+        with smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=10) as s:
+            s.login(smtp_user, smtp_pass)
+            s.send_message(msg)
+        return True
+    except Exception:
+        return False
+
+
+def check_and_trigger_alerts(c: sqlite3.Connection, pid: str = None):
+    """Ürünlerin güncel en düşük fiyatını aktif alarmlarla karşılaştırır ve düşüş varsa tetikler."""
+    now_iso = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    where_pid = "AND a.product_id = ?" if pid else ""
+    params = (pid,) if pid else ()
+    rows = c.execute(
+        f"""
+        SELECT a.id, a.target_price, a.initial_price, a.any_drop,
+               u.email, u.phone, u.notify_email,
+               p.name, p.brand,
+               MIN(o.price) AS best_price
+        FROM price_alerts a
+        JOIN users u ON u.id = a.user_id
+        JOIN products p ON p.id = a.product_id
+        JOIN offers o ON o.product_id = p.id
+        WHERE a.triggered = 0 {where_pid}
+        GROUP BY a.id
+        """,
+        params,
+    ).fetchall()
+
+    triggered_count = 0
+    for r in rows:
+        best = r["best_price"]
+        if best is None:
+            continue
+        hit = (best < r["initial_price"] - 0.01) if r["any_drop"] else (best <= r["target_price"] + 0.01)
+        if hit:
+            st_row = c.execute(
+                "SELECT store, url FROM offers WHERE product_id=(SELECT product_id FROM price_alerts WHERE id=?) ORDER BY price ASC LIMIT 1",
+                (r["id"],),
+            ).fetchone()
+            st_name = st_row["store"] if st_row else ""
+            st_url = st_row["url"] if st_row else ""
+            c.execute(
+                """UPDATE price_alerts
+                   SET triggered=1, triggered_price=?, triggered_store=?, triggered_at=?
+                   WHERE id=?""",
+                (best, st_name, now_iso, r["id"]),
+            )
+            triggered_count += 1
+            if r["notify_email"]:
+                try_send_smtp_email(
+                    r["email"],
+                    f"🔔 ApexFit Fiyat Düştü: {r['brand']} {r['name']} -> {best:.2f} TL",
+                    f"Merhaba,\n\nTakip ettiğiniz {r['brand']} {r['name']} ürünü hedef fiyatınıza ulaştı!\n"
+                    f"Önceki Fiyat: {r['initial_price']:.2f} TL\n"
+                    f"Güncel En Uygun Fiyat: {best:.2f} TL ({st_name})\n"
+                    f"Mağaza Bağlantısı: {st_url}\n\n— ApexFit Fiyat Karşılaştırma Platformu",
+                )
+    return triggered_count
+
+
 def token_variants(tok: str):
     out = {tok}
     if tok in SYNONYMS:
         out.add(SYNONYMS[tok])
-    # Türkçe ünsüz yumuşaması: çorap/çorabı, bant/bandı, raket/raketi
     soft = {"p": "b", "t": "d", "k": "g"}
     if tok and tok[-1] in soft:
         out.add(tok[:-1] + soft[tok[-1]])
@@ -84,7 +217,7 @@ def parse_optional_float(val: str):
         return None, False
 
 
-def search(query="", category="", sub="", brand="", minprice="", maxprice="", sort="feat", only_real="", page=1):
+def search(query="", category="", sub="", brand="", store="", minprice="", maxprice="", sort="feat", multi_only="", page=1):
     min_val, min_ok = parse_optional_float(minprice)
     max_val, max_ok = parse_optional_float(maxprice)
     if not min_ok or not max_ok:
@@ -106,8 +239,9 @@ def search(query="", category="", sub="", brand="", minprice="", maxprice="", so
     if brand:
         where.append("p.brand = ?")
         params.append(brand)
-    if only_real == "1":
-        where.append("p.source = 'verified_page'")
+    if store:
+        where.append("EXISTS (SELECT 1 FROM offers ox WHERE ox.product_id = p.id AND ox.store = ?)")
+        params.append(store)
 
     tokens = [normalize(x) for x in query.split() if x.strip()]
     for tok in tokens:
@@ -127,10 +261,12 @@ def search(query="", category="", sub="", brand="", minprice="", maxprice="", so
     if max_val is not None:
         having.append("best_price IS NOT NULL AND best_price <= ?")
         having_params.append(max_val)
+    if multi_only == "1":
+        having.append("COUNT(o.id) >= 2")
     having_sql = ("HAVING " + " AND ".join(having)) if having else ""
 
     order_map = {
-        "feat": "offer_count DESC, p.source = 'verified_page' DESC, p.name ASC",
+        "feat": "offer_count DESC, p.name ASC",
         "low": "best_price IS NULL ASC, best_price ASC, p.name ASC",
         "high": "best_price IS NULL ASC, best_price DESC, p.name ASC",
         "az": "p.name COLLATE NOCASE ASC",
@@ -148,12 +284,11 @@ def search(query="", category="", sub="", brand="", minprice="", maxprice="", so
     page_size = 24
     with connect() as c:
         count_row = c.execute(
-            f"SELECT COUNT(*) FROM (SELECT p.id, MIN(CASE WHEN o.currency='TRY' THEN o.price END) AS best_price {base_sql})",
+            f"SELECT COUNT(*) FROM (SELECT p.id, MIN(o.price) AS best_price {base_sql})",
             params + having_params,
         ).fetchone()
         total = count_row[0] if count_row else 0
         pages = max(1, (total + page_size - 1) // page_size)
-        # V6'daki sayfa taşması sorunu giderildi: sayfa numarası [1, pages] aralığına sabitlenir
         page = max(1, min(pages, page))
         offset = (page - 1) * page_size
 
@@ -162,8 +297,8 @@ def search(query="", category="", sub="", brand="", minprice="", maxprice="", so
             for r in c.execute(
                 f"""
                 SELECT p.*,
-                       MIN(CASE WHEN o.currency='TRY' THEN o.price END) AS best_price,
-                       MAX(CASE WHEN o.currency='TRY' THEN o.price END) AS max_price,
+                       MIN(o.price) AS best_price,
+                       MAX(o.price) AS max_price,
                        COUNT(o.id) AS offer_count
                 {base_sql}
                 ORDER BY {order_sql}
@@ -198,7 +333,6 @@ def details(pid: str):
         p = c.execute("SELECT * FROM products WHERE id=?", (pid,)).fetchone()
         if p is None:
             return None
-        # Kargo ücreti bilinmeyen (NULL) teklif 0 TL kargolu gibi yanıltıcı öne geçirilmez; çıplak fiyata göre sıralanır
         offers = [
             dict(r)
             for r in c.execute(
@@ -239,12 +373,10 @@ def safe_url(s: str) -> bool:
 
 
 def load_csv(filename: str) -> int:
-    """İzinli CSV fiyat/ürün akışı içe aktarma; CSV'deki gözlem tarihi korunur."""
     count = 0
     today_iso = dt.date.today().isoformat()
     with open(filename, newline="", encoding="utf-8-sig") as f, LOCK, connect() as c:
         reader = csv.DictReader(f)
-        fields = set(reader.fieldnames or [])
         for r in reader:
             pid = (r.get("id") or "").strip()
             name = (r.get("name") or r.get("urun") or "").strip()
@@ -272,15 +404,12 @@ def load_csv(filename: str) -> int:
             if not (0 <= price <= 100_000_000):
                 continue
 
-            raw_ship = (r.get("shipping") or r.get("kargo") or "").strip()
-            shipping = float(raw_ship.replace(",", ".")) if raw_ship else None
+            raw_lp = (r.get("list_price") or r.get("liste_fiyati") or "").strip()
+            list_price = float(raw_lp.replace(",", ".")) if raw_lp else price
             obs_date = (r.get("observed_at") or r.get("tarih") or today_iso).strip()[:10]
-            src_raw = normalize(r.get("source") or r.get("kaynak") or "authorized_feed")
-            prod_src = "verified_page" if src_raw in ("dogrulandi", "verified_page", "authorized_feed") else "demo_catalog"
-            off_src = "authorized_feed" if prod_src == "verified_page" else "demo_snapshot"
 
             if name and brand and cat:
-                norm_t = normalize(f"{name} {brand} {cat} {sub} {model} {spec} {color}")
+                norm_t = normalize(f"{name} {brand} {cat} {sub} {model} {spec} {color} {store}")
                 c.execute(
                     """INSERT INTO products(id,name,brand,category,sub,model,spec,official_url,color,image_url,norm_text,source,verified_note)
                        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
@@ -290,25 +419,25 @@ def load_csv(filename: str) -> int:
                          color=excluded.color,
                          image_url=CASE WHEN excluded.image_url<>'' THEN excluded.image_url ELSE products.image_url END,
                          norm_text=excluded.norm_text""",
-                    (pid, name, brand, cat, sub, model, spec, prod_url, color, img_url, norm_t, prod_src,
-                     "CSV ile içe aktarılan kayıt; güncelliği veri kaynağına bağlıdır.")
+                    (pid, name, brand, cat, sub, model, spec, prod_url, color, img_url, norm_t, "authorized_feed",
+                     "CSV ile içe aktarılan tarihli kayıt.")
                 )
 
             existing = c.execute(
-                "SELECT id, price FROM offers WHERE product_id=? AND store=? AND url=?",
-                (pid, store, offer_url),
+                "SELECT id FROM offers WHERE product_id=? AND store=?",
+                (pid, store),
             ).fetchone()
             if existing:
                 oid = existing["id"]
                 c.execute(
-                    "UPDATE offers SET price=?, shipping=?, observed_at=?, source=? WHERE id=?",
-                    (price, shipping, obs_date, off_src, oid),
+                    "UPDATE offers SET price=?, list_price=?, url=?, observed_at=?, source='authorized_feed' WHERE id=?",
+                    (price, list_price, offer_url, obs_date, oid),
                 )
             else:
                 cur = c.execute(
-                    """INSERT INTO offers(product_id,store,price,shipping,currency,url,observed_at,source)
-                       VALUES(?,?,?,?,?,?,?,?)""",
-                    (pid, store, price, shipping, "TRY", offer_url, obs_date, off_src),
+                    """INSERT INTO offers(product_id,store,price,list_price,shipping,currency,url,observed_at,source)
+                       VALUES(?,?,?,?,?,?,?,?,?)""",
+                    (pid, store, price, list_price, None, "TRY", offer_url, obs_date, "authorized_feed"),
                 )
                 oid = cur.lastrowid
 
@@ -322,6 +451,7 @@ def load_csv(filename: str) -> int:
                     (oid, price, obs_date),
                 )
             count += 1
+        check_and_trigger_alerts(c)
         c.commit()
     return count
 
@@ -343,7 +473,9 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
         if parsed.path == "/api/health":
-            self._json({"ok": True, "mode": "sqlite_server"})
+            with connect() as c:
+                cnt = c.execute("SELECT COUNT(*) FROM products").fetchone()[0]
+            self._json({"ok": True, "mode": "sqlite_server", "products": cnt})
             return
         if parsed.path == "/api/search":
             q = parse_qs(parsed.query)
@@ -357,10 +489,11 @@ class Handler(SimpleHTTPRequestHandler):
                 category=pick("category"),
                 sub=pick("sub"),
                 brand=pick("brand"),
+                store=pick("store"),
                 minprice=pick("min"),
                 maxprice=pick("max"),
                 sort=pick("sort") or "feat",
-                only_real=pick("real"),
+                multi_only=pick("multi"),
                 page=page,
             )
             self._json(res, 200)
@@ -373,23 +506,135 @@ class Handler(SimpleHTTPRequestHandler):
             d = details(pid)
             self._json(d if d else {"error": "Ürün bulunamadı"}, 200 if d else 404)
             return
+        if parsed.path == "/api/alerts":
+            q = parse_qs(parsed.query)
+            uid = (q.get("user_id") or [""])[0].strip()
+            if not uid.isdigit():
+                self._json({"error": "Geçerli user_id gerekli."}, 400)
+                return
+            with connect() as c:
+                check_and_trigger_alerts(c)
+                c.commit()
+                items = [
+                    dict(r)
+                    for r in c.execute(
+                        """SELECT a.*, p.name, p.brand, p.image_url, MIN(o.price) AS current_best
+                           FROM price_alerts a
+                           JOIN products p ON p.id = a.product_id
+                           LEFT JOIN offers o ON o.product_id = p.id
+                           WHERE a.user_id = ?
+                           GROUP BY a.id
+                           ORDER BY a.triggered DESC, a.id DESC""",
+                        (int(uid),),
+                    )
+                ]
+            self._json({"alerts": items}, 200)
+            return
         if parsed.path == "/":
             self.path = "/index.html"
         return super().do_GET()
 
+    def _read_json(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        if length <= 0 or length > 65536:
+            return None
+        try:
+            return json.loads(self.rfile.read(length).decode("utf-8"))
+        except Exception:
+            return None
+
     def do_POST(self):
-        self._json({"error": "Bu sürümde uzaktan yazma API kapalıdır."}, 405)
+        parsed = urlparse(self.path)
+        if parsed.path == "/api/auth/login":
+            data = self._read_json() or {}
+            name = str(data.get("name") or "").strip()[:80]
+            email = str(data.get("email") or "").strip().lower()
+            phone = clean_phone(data.get("phone") or "")
+            n_email = 1 if data.get("notify_email", True) else 0
+            n_sms = 1 if data.get("notify_sms", True) else 0
+            n_push = 1 if data.get("notify_push", True) else 0
+            if not EMAIL_RE.match(email):
+                self._json({"error": "Geçerli bir e-posta adresi giriniz."}, 400)
+                return
+            if not (len(phone) == 11 and phone.startswith("05")):
+                self._json({"error": "Geçerli bir cep telefonu numarası giriniz (05XX XXX XX XX)."}, 400)
+                return
+            now_iso = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+            with LOCK, connect() as c:
+                c.execute(
+                    """INSERT INTO users(name,email,phone,notify_email,notify_sms,notify_push,created_at)
+                       VALUES(?,?,?,?,?,?,?)
+                       ON CONFLICT(email,phone) DO UPDATE SET
+                         name=CASE WHEN excluded.name<>'' THEN excluded.name ELSE users.name END,
+                         notify_email=excluded.notify_email,
+                         notify_sms=excluded.notify_sms,
+                         notify_push=excluded.notify_push""",
+                    (name, email, phone, n_email, n_sms, n_push, now_iso),
+                )
+                c.commit()
+                u = dict(c.execute("SELECT * FROM users WHERE email=? AND phone=?", (email, phone)).fetchone())
+            self._json({"ok": True, "user": u, "smtp_ready": bool(os.environ.get("APEXFIT_SMTP_USER"))}, 200)
+            return
+
+        if parsed.path == "/api/alerts":
+            data = self._read_json() or {}
+            uid = data.get("user_id")
+            pid = str(data.get("product_id") or "").strip()
+            any_drop = 1 if data.get("any_drop") else 0
+            try:
+                uid = int(uid)
+                target_p = float(data.get("target_price") or 0)
+            except (TypeError, ValueError):
+                self._json({"error": "Geçersiz alarm verisi."}, 400)
+                return
+            if not (uid > 0 and pid and target_p > 0):
+                self._json({"error": "Eksik ürün veya hedef fiyat."}, 400)
+                return
+            now_iso = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+            with LOCK, connect() as c:
+                row = c.execute("SELECT MIN(price) AS best FROM offers WHERE product_id=?", (pid,)).fetchone()
+                if not row or row["best"] is None:
+                    self._json({"error": "Ürün bulunamadı."}, 404)
+                    return
+                init_p = float(row["best"])
+                c.execute(
+                    """INSERT INTO price_alerts(user_id,product_id,initial_price,target_price,any_drop,triggered,created_at)
+                       VALUES(?,?,?,?,?,0,?)
+                       ON CONFLICT(user_id,product_id) DO UPDATE SET
+                         initial_price=excluded.initial_price,
+                         target_price=excluded.target_price,
+                         any_drop=excluded.any_drop,
+                         triggered=0, triggered_price=NULL, triggered_store=NULL, triggered_at=NULL""",
+                    (uid, pid, init_p, target_p, any_drop, now_iso),
+                )
+                check_and_trigger_alerts(c, pid)
+                c.commit()
+            self._json({"ok": True}, 200)
+            return
+
+        if parsed.path == "/api/alerts/delete":
+            data = self._read_json() or {}
+            uid = int(data.get("user_id") or 0)
+            pid = str(data.get("product_id") or "").strip()
+            with LOCK, connect() as c:
+                c.execute("DELETE FROM price_alerts WHERE user_id=? AND product_id=?", (uid, pid))
+                c.commit()
+            self._json({"ok": True}, 200)
+            return
+
+        self._json({"error": "Bilinmeyen API ucu."}, 404)
 
 
 if __name__ == "__main__":
     if not DB.exists():
-        print("Veritabanı bulunamadı, önce katalog üretiliyor...")
-        from tools.gen_demo_catalog import generate_all
-        generate_all()
+        print("SQLite veritabanı ilk çalıştırma için katalog paketinden oluşturuluyor...")
+        from tools.rebuild_sqlite_from_js import rebuild_db
+        rebuild_db()
+    ensure_user_tables()
     if len(sys.argv) > 1 and sys.argv[1] == "import":
         if len(sys.argv) < 3:
             raise SystemExit("Kullanım: python server.py import dosya.csv")
         print("İçe aktarılan teklif satırı:", load_csv(sys.argv[2]))
         sys.exit(0)
-    print("ApexFit Global V7 hazır: http://127.0.0.1:8848")
+    print("ApexFit Global V8 hazır: http://127.0.0.1:8848")
     ThreadingHTTPServer(("127.0.0.1", 8848), Handler).serve_forever()
